@@ -1,565 +1,417 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hattie 的經建行政四等讀書計畫</title>
-    <!-- 載入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 載入 Google Fonts: Noto Sans TC & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- 載入 Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
-                    },
-                    colors: {
-                        tea: {
-                            dark: '#4A4036',
-                            brown: '#7B6B5C',
-                            olive: '#9A8F77',
-                            bag: '#BFB3A2',
-                            cream: '#CEC4B7',
-                            beige: '#E2D8CC',
-                            cotton: '#F5F4F2',
-                            soft: '#FAF8F5',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
+            font-family: 'Noto Sans TC', sans-serif;
             background-color: #F5F4F2;
             color: #4A4036;
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
         }
-        /* 自訂捲軸美化 */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+        /* 日系奶茶大地色系自訂樣式 */
+        .bg-latte-dark { background-color: #7B6B5C; }
+        .bg-latte-olive { background-color: #9A8F77; }
+        .bg-latte-tea { background-color: #BFB3A2; }
+        .bg-latte-cream { background-color: #CEC4B7; }
+        .bg-latte-beige { background-color: #E2D8CC; }
+        .bg-latte-cotton { background-color: #F5F4F2; }
+        .text-latte-dark { color: #5C4E42; }
+        .text-latte-olive { color: #7E745E; }
+        .border-latte { border-color: #DDD4C8; }
+
+        .tab-active {
+            background-color: #7B6B5C;
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(123, 107, 92, 0.22);
         }
-        ::-webkit-scrollbar-track {
-            background: #F5F4F2;
+        .tab-inactive {
+            background-color: transparent;
+            color: #6B5D50;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #CEC4B7;
-            border-radius: 9999px;
+        .tab-inactive:hover {
+            background-color: #E2D8CC;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #9A8F77;
+        /* 自訂勾選框 */
+        .latte-checkbox:checked {
+            background-color: #7B6B5C;
+            border-color: #7B6B5C;
         }
+        /* 隱藏 scrollbar 但保留滾動 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-[#E2D8CC] selection:text-[#4A4036]">
+<body class="min-h-screen antialiased">
 
-    <!-- ========================================== -->
-    <!-- 專屬登入頁面（日系奶茶大地色系）               -->
-    <!-- ========================================== -->
-    <div id="logged-out-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#F5F4F2] p-4">
-        <div class="bg-white/95 rounded-3xl max-w-md w-full p-8 shadow-sm border border-[#E2D8CC] space-y-6">
-            <div class="text-center space-y-3">
-                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#7B6B5C] to-[#9A8F77] text-white flex items-center justify-center shadow-sm">
-                    <i data-lucide="book-open-check" class="w-8 h-8"></i>
+    <!-- ==================== 登入畫面 ==================== -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-[#F5F4F2]">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-[#E2D8CC] p-8 sm:p-10">
+            <div class="flex flex-col items-center text-center mb-8">
+                <div class="w-16 h-16 rounded-2xl bg-[#9A8F77] text-white flex items-center justify-center shadow-md mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
                 </div>
-                <div class="space-y-1">
-                    <h2 class="text-xl font-bold text-[#4A4036]">經建行政讀書計畫</h2>
-                    <p class="text-xs text-[#8A7E71]">請輸入專屬帳號密碼以進入備考儀表板</p>
-                </div>
+                <h1 class="text-2xl font-bold text-[#4A4036] tracking-wide">經建行政讀書計畫</h1>
+                <p class="text-sm text-[#8B7D6E] mt-1">請輸入專屬帳號密碼以進入備考儀表板</p>
             </div>
 
-            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-                <div class="space-y-1.5">
-                    <label for="login-username" class="block text-xs font-semibold text-[#594F45]">帳號</label>
-                    <div class="relative">
-                        <i data-lucide="user" class="w-4 h-4 text-[#9A8F77] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input type="text" id="login-username" value="Hattie" readonly
-                            class="w-full text-sm bg-[#F5F4F2] text-[#4A4036] font-medium border border-[#E2D8CC] rounded-xl pl-10 pr-4 py-2.5 focus:outline-none cursor-not-allowed">
-                    </div>
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold text-[#5C4E42] mb-1.5">帳號</label>
+                    <input id="login-username" type="text" value="Hattie" readonly
+                        class="w-full px-4 py-3 rounded-xl bg-[#F5F4F2] border border-[#DDD4C8] text-[#4A4036] font-medium focus:outline-none cursor-not-allowed">
                 </div>
-                <div class="space-y-1.5">
-                    <label for="login-password" class="block text-xs font-semibold text-[#594F45]">密碼</label>
-                    <div class="relative">
-                        <i data-lucide="lock" class="w-4 h-4 text-[#9A8F77] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input type="password" id="login-password" placeholder="請輸入密碼" required autocomplete="current-password"
-                            class="w-full text-sm bg-white text-[#4A4036] border border-[#E2D8CC] rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#9A8F77]">
-                    </div>
+                <div>
+                    <label class="block text-sm font-semibold text-[#5C4E42] mb-1.5">密碼</label>
+                    <input id="login-password" type="password" placeholder="請輸入密碼 (0420)"
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-[#DDD4C8] text-[#4A4036] focus:outline-none focus:ring-2 focus:ring-[#9A8F77]">
                 </div>
-
-                <p id="login-error" class="hidden text-xs font-medium text-[#A34B4B] bg-[#F8EEEE] border border-[#E8D2D2] rounded-xl px-3.5 py-2.5 flex items-center gap-1.5">
-                    <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span>密碼錯誤，請再試一次！</span>
-                </p>
-
-                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-[#7B6B5C] hover:bg-[#66584B] text-white text-sm font-semibold px-5 py-3 rounded-xl transition-colors shadow-sm cursor-pointer">
-                    <i data-lucide="log-in" class="w-4 h-4"></i>登入讀書計畫
+                <p id="login-error" class="text-sm text-[#B85C4F] font-medium hidden">密碼錯誤，請重新輸入。</p>
+                <button type="submit"
+                    class="w-full py-3.5 rounded-xl bg-[#7B6B5C] hover:bg-[#6A5C4E] text-white font-semibold shadow-md transition flex items-center justify-center gap-2">
+                    <span>登入讀書計畫</span>
                 </button>
             </form>
-
-            <p class="text-[11px] text-center text-[#9A8F77]">Hattie 專屬備考空間｜普考 / 地特四等</p>
+            <p class="text-center text-xs text-[#9E9082] mt-6">Hattie 專屬備考空間 ｜ 普考 / 地特四等</p>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- 登出確認視窗 Modal                          -->
-    <!-- ========================================== -->
-    <div id="logout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-[2px] p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-lg border border-[#E2D8CC] space-y-5">
-            <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#F5F4F2] text-[#7B6B5C] flex items-center justify-center shrink-0">
-                    <i data-lucide="log-out" class="w-5 h-5"></i>
-                </div>
-                <div class="space-y-1">
-                    <h3 class="text-base font-bold text-[#4A4036]">確定要登出嗎？</h3>
-                    <p class="text-xs text-[#8A7E71] leading-relaxed">您的讀書進度與勾選紀錄都會自動保存在瀏覽器中，隨時回來都能接著讀。</p>
-                </div>
-            </div>
-            <div class="flex items-center justify-end gap-2.5 pt-1">
-                <button type="button" onclick="closeLogoutModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-[#594F45] bg-[#F5F4F2] hover:bg-[#E2D8CC] transition-colors">
-                    取消
-                </button>
-                <button type="button" onclick="confirmLogout()" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#7B6B5C] hover:bg-[#66584B] transition-colors">
-                    確定登出
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- 彈出式計算機視窗（日系奶茶大地色系）         -->
-    <!-- ========================================== -->
-    <div id="calculator-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-[2px] p-4" onclick="if(event.target === this) closeCalculator()">
-        <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-xl border border-[#E2D8CC] space-y-4">
-            <!-- 標題列 -->
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2 text-[#4A4036]">
-                    <div class="w-8 h-8 rounded-xl bg-[#F5F4F2] text-[#7B6B5C] flex items-center justify-center">
-                        <i data-lucide="calculator" class="w-4 h-4"></i>
-                    </div>
-                    <span class="text-sm font-bold">簡易計算機</span>
-                </div>
-                <div class="flex items-center gap-1">
-                    <button type="button" id="calc-sound-toggle" onclick="toggleCalcSound()" title="切換機械按鍵音效" class="w-8 h-8 rounded-xl text-[#7B6B5C] bg-[#F5F4F2] hover:bg-[#E2D8CC] flex items-center justify-center transition-colors">
-                        <i data-lucide="volume-2" class="w-4 h-4"></i>
-                    </button>
-                    <button type="button" onclick="closeCalculator()" class="w-8 h-8 rounded-xl text-[#8A7E71] hover:bg-[#F5F4F2] hover:text-[#4A4036] flex items-center justify-center transition-colors">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- 顯示螢幕 -->
-            <div onclick="focusCalcKeyboard()" class="bg-[#FAF8F5] border border-[#E2D8CC] rounded-2xl p-4 text-right space-y-1 cursor-text relative" title="點擊此處可使用手機或筆電鍵盤直接輸入">
-                <div id="calc-history" class="text-[11px] text-[#9A8F77] min-h-[16px] truncate"></div>
-                <div id="calc-display" class="text-2xl font-bold text-[#4A4036] tracking-wide overflow-x-auto whitespace-nowrap">0</div>
-                <!-- 手機喚起鍵盤用的隱藏輸入框 -->
-                <input id="calc-keyboard-input" type="text" inputmode="decimal" autocomplete="off" aria-label="計算機鍵盤輸入"
-                    class="absolute inset-0 w-full h-full opacity-0 cursor-text">
-            </div>
-
-            <!-- 按鍵區 -->
-            <div class="grid grid-cols-4 gap-2 text-sm font-semibold">
-                <button type="button" onclick="calcClear()" class="py-3 rounded-xl bg-[#F3ECE6] hover:bg-[#E8DBD0] text-[#8C4A3A] transition-colors active:scale-95">C</button>
-                <button type="button" onclick="calcSqrt()" class="py-3 rounded-xl bg-[#F5F4F2] hover:bg-[#E2D8CC] text-[#594F45] transition-colors active:scale-95">√</button>
-                <button type="button" onclick="calcPercent()" class="py-3 rounded-xl bg-[#F5F4F2] hover:bg-[#E2D8CC] text-[#594F45] transition-colors active:scale-95">%</button>
-                <button type="button" onclick="calcBackspace()" class="py-3 rounded-xl bg-[#F5F4F2] hover:bg-[#E2D8CC] text-[#594F45] flex items-center justify-center transition-colors active:scale-95">
-                    <i data-lucide="delete" class="w-4 h-4"></i>
-                </button>
-
-                <button type="button" onclick="calcInput('7')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">7</button>
-                <button type="button" onclick="calcInput('8')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">8</button>
-                <button type="button" onclick="calcInput('9')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">9</button>
-                <button type="button" onclick="calcInput('/')" class="py-3 rounded-xl bg-[#E2D8CC] hover:bg-[#CEC4B7] text-[#4A4036] transition-colors active:scale-95">÷</button>
-
-                <button type="button" onclick="calcInput('4')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">4</button>
-                <button type="button" onclick="calcInput('5')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">5</button>
-                <button type="button" onclick="calcInput('6')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">6</button>
-                <button type="button" onclick="calcInput('*')" class="py-3 rounded-xl bg-[#E2D8CC] hover:bg-[#CEC4B7] text-[#4A4036] transition-colors active:scale-95">×</button>
-
-                <button type="button" onclick="calcInput('1')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">1</button>
-                <button type="button" onclick="calcInput('2')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">2</button>
-                <button type="button" onclick="calcInput('3')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">3</button>
-                <button type="button" onclick="calcInput('-')" class="py-3 rounded-xl bg-[#E2D8CC] hover:bg-[#CEC4B7] text-[#4A4036] transition-colors active:scale-95">−</button>
-
-                <button type="button" onclick="calcInput('0')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">0</button>
-                <button type="button" onclick="calcInput('.')" class="py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#F5F4F2] border border-[#EDE6DD] text-[#4A4036] transition-colors active:scale-95">.</button>
-                <button type="button" onclick="calcEvaluate()" class="py-3 rounded-xl bg-[#7B6B5C] hover:bg-[#66584B] text-white transition-colors active:scale-95">=</button>
-                <button type="button" onclick="calcInput('+')" class="py-3 rounded-xl bg-[#E2D8CC] hover:bg-[#CEC4B7] text-[#4A4036] transition-colors active:scale-95">+</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- 主應用程式外框                              -->
-    <!-- ========================================== -->
-    <div id="app-wrapper" class="min-h-screen flex flex-col">
+    <!-- ==================== 主應用程式 ==================== -->
+    <div id="app-screen" class="hidden min-h-screen flex flex-col">
         <!-- 頂部導覽列 -->
         <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#E2D8CC]">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-                <!-- 品牌標題 -->
-                <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="switchTab('home')">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7B6B5C] to-[#9A8F77] text-white flex items-center justify-center shadow-xs">
-                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-[#7B6B5C] text-white flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
                     </div>
-                    <div class="leading-tight">
-                        <h1 class="text-sm sm:text-base font-bold text-[#4A4036]">經建行政讀書計畫</h1>
-                        <p class="text-[10px] text-[#8A7E71] hidden sm:block">Hattie｜普考・地特四等</p>
+                    <div class="truncate">
+                        <h1 class="text-base sm:text-lg font-bold text-[#4A4036] truncate">Hattie 的經建行政四等</h1>
+                        <p class="text-[11px] text-[#8B7D6E] hidden sm:block">普考 ＆ 地特四等專屬備考儀表板</p>
                     </div>
                 </div>
 
                 <!-- 桌面版分頁導覽 -->
-                <nav class="hidden md:flex items-center gap-1 bg-[#F5F4F2] p-1 rounded-2xl border border-[#E2D8CC]">
-                    <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">首頁總覽</button>
-                    <button onclick="switchTab('daily')" data-tab="daily" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">12/22～1/4 課表</button>
-                    <button onclick="switchTab('weekly')" data-tab="weekly" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">W1～W21 週表</button>
-                    <button onclick="switchTab('phase')" data-tab="phase" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">2027 階段時程</button>
-                    <button onclick="switchTab('subjects')" data-tab="subjects" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">考科進度</button>
-                    <button onclick="switchTab('sprint')" data-tab="sprint" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">30天衝刺</button>
+                <nav class="hidden lg:flex items-center gap-1 bg-[#F5F4F2] p-1 rounded-2xl border border-[#E2D8CC]">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-btn tab-active px-3.5 py-1.5 rounded-xl text-sm font-medium transition">首頁總覽</button>
+                    <button onclick="switchTab('daily')" data-tab="daily" class="nav-btn tab-inactive px-3.5 py-1.5 rounded-xl text-sm font-medium transition">12/27–1/4 課表</button>
+                    <button onclick="switchTab('weekly')" data-tab="weekly" class="nav-btn tab-inactive px-3.5 py-1.5 rounded-xl text-sm font-medium transition">W1–W21 日期版</button>
+                    <button onclick="switchTab('phases')" data-tab="phases" class="nav-btn tab-inactive px-3.5 py-1.5 rounded-xl text-sm font-medium transition">2027 階段時程</button>
+                    <button onclick="switchTab('subjects')" data-tab="subjects" class="nav-btn tab-inactive px-3.5 py-1.5 rounded-xl text-sm font-medium transition">考科書單</button>
+                    <button onclick="switchTab('sprint')" data-tab="sprint" class="nav-btn tab-inactive px-3.5 py-1.5 rounded-xl text-sm font-medium transition">30天衝刺</button>
                 </nav>
 
-                <!-- 右側操作按鈕區（計算機 + 單一登出按鈕） -->
+                <!-- 右上角工具按鈕：計算機 ＋ 登出 -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="openCalculator()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#594F45] bg-[#FAF8F5] hover:bg-[#E2D8CC] border border-[#E2D8CC] transition-colors">
-                        <i data-lucide="calculator" class="w-3.5 h-3.5 text-[#7B6B5C]"></i>
+                    <button onclick="toggleCalculator()"
+                        class="px-3.5 py-2 rounded-xl bg-[#F5F4F2] hover:bg-[#E2D8CC] border border-[#DDD4C8] text-[#5C4E42] text-sm font-semibold flex items-center gap-1.5 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="4" y="2" width="16" height="20" rx="2"/>
+                            <path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+                        </svg>
                         <span class="hidden sm:inline">計算機</span>
                     </button>
-                    <button onclick="openLogoutModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#594F45] bg-[#F5F4F2] hover:bg-[#E2D8CC] border border-[#E2D8CC] transition-colors">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                        <span>登出</span>
+                    <button onclick="openLogoutModal()"
+                        class="px-3.5 py-2 rounded-xl bg-[#F5F4F2] hover:bg-[#E2D8CC] border border-[#DDD4C8] text-[#5C4E42] text-sm font-semibold flex items-center gap-1.5 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        <span class="hidden sm:inline">登出</span>
                     </button>
                 </div>
             </div>
 
-            <!-- 手機版水平捲動導覽列 -->
-            <div class="md:hidden overflow-x-auto border-t border-[#EDE6DD] bg-[#FAF8F5] px-3 py-2">
-                <div class="flex items-center gap-1.5 min-w-max">
-                    <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">首頁總覽</button>
-                    <button onclick="switchTab('daily')" data-tab="daily" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">12/22～1/4</button>
-                    <button onclick="switchTab('weekly')" data-tab="weekly" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">W1～W21 週表</button>
-                    <button onclick="switchTab('phase')" data-tab="phase" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">2027 時程</button>
-                    <button onclick="switchTab('subjects')" data-tab="subjects" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">考科進度</button>
-                    <button onclick="switchTab('sprint')" data-tab="sprint" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">30天衝刺</button>
-                </div>
+            <!-- 手機版橫向滑動導覽列 -->
+            <div class="lg:hidden border-t border-[#ECE4DA] px-4 py-2 overflow-x-auto no-scrollbar flex items-center gap-1.5 bg-[#FAF8F5]">
+                <button onclick="switchTab('home')" data-tab="home" class="nav-btn tab-active px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition">首頁總覽</button>
+                <button onclick="switchTab('daily')" data-tab="daily" class="nav-btn tab-inactive px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition">12/27–1/4 課表</button>
+                <button onclick="switchTab('weekly')" data-tab="weekly" class="nav-btn tab-inactive px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition">W1–W21 日期版</button>
+                <button onclick="switchTab('phases')" data-tab="phases" class="nav-btn tab-inactive px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition">2027 階段時程</button>
+                <button onclick="switchTab('subjects')" data-tab="subjects" class="nav-btn tab-inactive px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition">考科書單</button>
+                <button onclick="switchTab('sprint')" data-tab="sprint" class="nav-btn tab-inactive px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition">30天衝刺</button>
             </div>
         </header>
 
-        <!-- 主內容區 -->
-        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <!-- 主內容區域 -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-            <!-- ========================================== -->
-            <!-- 分頁 1：首頁總覽 (Dashboard)                -->
-            <!-- ========================================== -->
-            <section id="tab-home" class="tab-panel space-y-6">
-                <!-- 歡迎與倒數卡片 -->
-                <div class="bg-gradient-to-br from-[#7B6B5C] via-[#8E7E6C] to-[#A69984] rounded-3xl p-6 sm:p-8 text-white shadow-sm">
+            <!-- ===== 1. 首頁總覽 ===== -->
+            <section id="tab-home" class="space-y-6">
+                <!-- 歡迎與倒數 Hero -->
+                <div class="rounded-3xl bg-gradient-to-br from-[#7B6B5C] via-[#8D7D6D] to-[#9A8F77] text-white p-6 sm:p-8 shadow-lg">
                     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                        <div class="space-y-2">
-                            <span id="home-today-label" class="inline-flex items-center gap-1.5 text-xs font-medium bg-white/15 px-3 py-1 rounded-full">
-                                載入日期中...
-                            </span>
-                            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">早安，Hattie！</h2>
-                            <p class="text-sm text-white/85 max-w-md leading-relaxed">
-                                穩穩地走每一步，每天的累積都會成為考場上最堅實的底氣。今天也一起加油吧！
-                            </p>
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-medium mb-3">早安，Hattie！今天也要穩步前進</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold">經建行政四等備考儀表板</h2>
+                            <p class="text-white/85 text-sm mt-2">按部就班完成每日任務，累積的每一小步都會帶你抵達上榜終點。</p>
                         </div>
-
-                        <!-- 雙考試倒數計時器 -->
                         <div class="grid grid-cols-2 gap-3 sm:gap-4 shrink-0">
-                            <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-2xl p-4 text-center min-w-[120px]">
-                                <p class="text-[11px] font-medium text-white/85">116 年普考（7/2）</p>
-                                <p class="text-3xl font-bold mt-1 tracking-tight"><span id="countdown-pu">--</span><span class="text-sm font-normal ml-1">天</span></p>
+                            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/20 min-w-[125px]">
+                                <p class="text-xs text-white/85">116年 普考</p>
+                                <p id="countdown-pu" class="text-3xl font-bold mt-1">--</p>
+                                <p class="text-[11px] text-white/75 mt-0.5">2027/07/02</p>
                             </div>
-                            <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-2xl p-4 text-center min-w-[120px]">
-                                <p class="text-[11px] font-medium text-white/85">地特四等（12月）</p>
-                                <p class="text-3xl font-bold mt-1 tracking-tight"><span id="countdown-local">--</span><span class="text-sm font-normal ml-1">天</span></p>
+                            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/20 min-w-[125px]">
+                                <p class="text-xs text-white/85">地特四等</p>
+                                <p id="countdown-di" class="text-3xl font-bold mt-1">--</p>
+                                <p class="text-[11px] text-white/75 mt-0.5">2027/12/11 預估</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 總進度摘要卡片 -->
+                <!-- 快速進度總覽卡片 -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div onclick="switchTab('daily')" class="bg-white rounded-3xl p-5 border border-[#E2D8CC] shadow-xs hover:border-[#9A8F77] transition-all cursor-pointer space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="w-10 h-10 rounded-xl bg-[#F5F4F2] text-[#7B6B5C] flex items-center justify-center">
-                                <i data-lucide="calendar-days" class="w-5 h-5"></i>
-                            </div>
-                            <span id="home-daily-stat" class="text-xs font-bold text-[#7B6B5C]">0 / 14 天</span>
+                    <div onclick="switchTab('daily')" class="cursor-pointer bg-white rounded-2xl p-5 border border-[#E2D8CC] hover:border-[#9A8F77] transition shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-[#5C4E42]">12/27–1/4 每日課表</span>
+                            <span id="home-daily-badge" class="text-xs font-bold text-[#7B6B5C] bg-[#F5F4F2] px-2.5 py-0.5 rounded-full">0/9</span>
                         </div>
-                        <div>
-                            <h3 class="text-sm font-bold text-[#4A4036]">12/22～1/4 課表</h3>
-                            <p class="text-xs text-[#8A7E71] mt-0.5">點擊查看每日上下午規劃</p>
+                        <div class="w-full h-2 bg-[#ECE4DA] rounded-full overflow-hidden">
+                            <div id="home-daily-bar" class="h-full bg-[#7B6B5C] transition-all duration-300" style="width:0%"></div>
                         </div>
-                        <div class="w-full h-2 bg-[#EDE6DD] rounded-full overflow-hidden">
-                            <div id="home-daily-bar" class="h-full bg-[#7B6B5C] rounded-full transition-all duration-300" style="width: 0%"></div>
-                        </div>
+                        <p class="text-xs text-[#8B7D6E] mt-2">點擊前往勾選進度 →</p>
                     </div>
 
-                    <div onclick="switchTab('weekly')" class="bg-white rounded-3xl p-5 border border-[#E2D8CC] shadow-xs hover:border-[#9A8F77] transition-all cursor-pointer space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="w-10 h-10 rounded-xl bg-[#F5F4F2] text-[#9A8F77] flex items-center justify-center">
-                                <i data-lucide="calendar-range" class="w-5 h-5"></i>
-                            </div>
-                            <span id="home-weekly-stat" class="text-xs font-bold text-[#7B6B5C]">0 / 84 項</span>
+                    <div onclick="switchTab('weekly')" class="cursor-pointer bg-white rounded-2xl p-5 border border-[#E2D8CC] hover:border-[#9A8F77] transition shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-[#5C4E42]">W1–W21 日期計畫</span>
+                            <span id="home-weekly-badge" class="text-xs font-bold text-[#7E745E] bg-[#F5F4F2] px-2.5 py-0.5 rounded-full">0%</span>
                         </div>
-                        <div>
-                            <h3 class="text-sm font-bold text-[#4A4036]">W1～W21 細部週表</h3>
-                            <p class="text-xs text-[#8A7E71] mt-0.5">2027 年 1 月～5 月四科進度</p>
+                        <div class="w-full h-2 bg-[#ECE4DA] rounded-full overflow-hidden">
+                            <div id="home-weekly-bar" class="h-full bg-[#9A8F77] transition-all duration-300" style="width:0%"></div>
                         </div>
-                        <div class="w-full h-2 bg-[#EDE6DD] rounded-full overflow-hidden">
-                            <div id="home-weekly-bar" class="h-full bg-[#9A8F77] rounded-full transition-all duration-300" style="width: 0%"></div>
-                        </div>
+                        <p class="text-xs text-[#8B7D6E] mt-2">1月～5月細部讀書表 →</p>
                     </div>
 
-                    <div onclick="switchTab('phase')" class="bg-white rounded-3xl p-5 border border-[#E2D8CC] shadow-xs hover:border-[#9A8F77] transition-all cursor-pointer space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="w-10 h-10 rounded-xl bg-[#F5F4F2] text-[#BFB3A2] flex items-center justify-center">
-                                <i data-lucide="flag" class="w-5 h-5"></i>
-                            </div>
-                            <span id="home-phase-stat" class="text-xs font-bold text-[#7B6B5C]">0 / 8 階段</span>
+                    <div onclick="switchTab('subjects')" class="cursor-pointer bg-white rounded-2xl p-5 border border-[#E2D8CC] hover:border-[#9A8F77] transition shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-[#5C4E42]">考科章節總進度</span>
+                            <span id="home-subjects-badge" class="text-xs font-bold text-[#7B6B5C] bg-[#F5F4F2] px-2.5 py-0.5 rounded-full">0%</span>
                         </div>
-                        <div>
-                            <h3 class="text-sm font-bold text-[#4A4036]">2027 階段時程</h3>
-                            <p class="text-xs text-[#8A7E71] mt-0.5">含 3/9～3/18 普考報名提醒</p>
+                        <div class="w-full h-2 bg-[#ECE4DA] rounded-full overflow-hidden">
+                            <div id="home-subjects-bar" class="h-full bg-[#BFB3A2] transition-all duration-300" style="width:0%"></div>
                         </div>
-                        <div class="w-full h-2 bg-[#EDE6DD] rounded-full overflow-hidden">
-                            <div id="home-phase-bar" class="h-full bg-[#BFB3A2] rounded-full transition-all duration-300" style="width: 0%"></div>
-                        </div>
+                        <p class="text-xs text-[#8B7D6E] mt-2">檢視 5 本專屬書單 →</p>
                     </div>
 
-                    <div onclick="switchTab('subjects')" class="bg-white rounded-3xl p-5 border border-[#E2D8CC] shadow-xs hover:border-[#9A8F77] transition-all cursor-pointer space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="w-10 h-10 rounded-xl bg-[#F5F4F2] text-[#8E7D6A] flex items-center justify-center">
-                                <i data-lucide="layers" class="w-5 h-5"></i>
-                            </div>
-                            <span id="home-subject-stat" class="text-xs font-bold text-[#7B6B5C]">0%</span>
+                    <div onclick="switchTab('sprint')" class="cursor-pointer bg-white rounded-2xl p-5 border border-[#E2D8CC] hover:border-[#9A8F77] transition shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-[#5C4E42]">最後 30 天大複習</span>
+                            <span id="home-sprint-badge" class="text-xs font-bold text-[#7B6B5C] bg-[#F5F4F2] px-2.5 py-0.5 rounded-full">0%</span>
                         </div>
-                        <div>
-                            <h3 class="text-sm font-bold text-[#4A4036]">考科章節總進度</h3>
-                            <p class="text-xs text-[#8A7E71] mt-0.5">點擊勾選各科重點章節</p>
+                        <div class="w-full h-2 bg-[#ECE4DA] rounded-full overflow-hidden">
+                            <div id="home-sprint-bar" class="h-full bg-[#8D7D6D] transition-all duration-300" style="width:0%"></div>
                         </div>
-                        <div class="w-full h-2 bg-[#EDE6DD] rounded-full overflow-hidden">
-                            <div id="home-subject-bar" class="h-full bg-[#8E7D6A] rounded-full transition-all duration-300" style="width: 0%"></div>
-                        </div>
+                        <p class="text-xs text-[#8B7D6E] mt-2">四週考前衝刺表 →</p>
                     </div>
                 </div>
 
-                <!-- 專屬參考書單一覽 -->
-                <div class="bg-white rounded-3xl p-6 border border-[#E2D8CC] shadow-xs space-y-4">
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="library" class="w-5 h-5 text-[#7B6B5C]"></i>
-                        <h3 class="text-base font-bold text-[#4A4036]">專屬備考書單</h3>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
-                        <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EDE6DD] space-y-1">
-                            <span class="text-[11px] font-semibold text-[#7B6B5C]">經濟學概要</span>
-                            <p class="font-semibold text-[#4A4036]">徐喬《讀懂經濟學》（志光）</p>
+                <!-- 近期重要日期提醒 -->
+                <div class="bg-white rounded-3xl border border-[#E2D8CC] p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-[#4A4036] mb-4">近期關鍵時程提醒</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="rounded-2xl bg-[#FAF8F5] border border-[#E8DFD4] p-4">
+                            <span class="text-xs font-bold text-[#7B6B5C]">2027/3/9（二）～ 3/18（四）</span>
+                            <p class="font-semibold text-[#4A4036] mt-1">116年普考 網路報名</p>
+                            <p class="text-xs text-[#8B7D6E] mt-1">記得設定行事曆提醒並準時完成繳費。</p>
                         </div>
-                        <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EDE6DD] space-y-1">
-                            <span class="text-[11px] font-semibold text-[#7B6B5C]">統計學概要</span>
-                            <p class="font-semibold text-[#4A4036]">吳迪《讀懂統計學》（志光）</p>
-                            <p class="text-xs text-[#8A7E71]">＋ 百官網《2026 試題大補帖》</p>
+                        <div class="rounded-2xl bg-[#FAF8F5] border border-[#E8DFD4] p-4">
+                            <span class="text-xs font-bold text-[#7B6B5C]">2027/6/1 ～ 6/25</span>
+                            <p class="font-semibold text-[#4A4036] mt-1">最後一個月大複習</p>
+                            <p class="text-xs text-[#8B7D6E] mt-1">專攻錯題本、統計公式表與常考圖形集。</p>
                         </div>
-                        <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EDE6DD] space-y-1">
-                            <span class="text-[11px] font-semibold text-[#7B6B5C]">貨幣銀行學概要</span>
-                            <p class="font-semibold text-[#4A4036]">蔡經緯《重點整理》（高點）</p>
-                            <p class="text-xs text-[#8A7E71]">＋ 蔡經緯《申論題完全制霸》</p>
+                        <div class="rounded-2xl bg-[#7B6B5C]/10 border border-[#7B6B5C]/30 p-4">
+                            <span class="text-xs font-bold text-[#7B6B5C]">2027/7/2（五）～ 7/3（六）</span>
+                            <p class="font-semibold text-[#4A4036] mt-1">★ 116年普考 筆試</p>
+                            <p class="text-xs text-[#6B5D50] mt-1">調整作息配合早上 9:00 考試，穩定發揮！</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- ========================================== -->
-            <!-- 分頁 2：12/22 ～ 1/4 每日讀書課表           -->
-            <!-- ========================================== -->
-            <section id="tab-daily" class="tab-panel hidden space-y-4">
-                <div class="bg-white/95 rounded-3xl border border-[#E2D8CC] shadow-sm overflow-hidden">
-                    <div class="px-6 py-5 bg-gradient-to-r from-[#7B6B5C] to-[#9A8F77] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                        <div>
-                            <h2 class="text-lg font-bold flex items-center gap-2">
-                                <i data-lucide="calendar-days" class="w-5 h-5"></i>
-                                12/22 ～ 1/4 每日讀書課表
-                            </h2>
-                            <p class="text-xs text-white/85 mt-0.5">上午 09:30–12:00（2.5 hr）｜下午 14:00–15:30（1.5 hr）</p>
-                        </div>
-                        <span id="daily-schedule-progress" class="text-xs font-semibold bg-white/20 px-3.5 py-1 rounded-full self-start sm:self-auto">
-                            已完成 0 / 14 天
-                        </span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[680px]">
-                            <thead>
-                                <tr class="bg-[#F5F4F2] border-b border-[#E2D8CC] text-xs font-semibold text-[#594F45]">
-                                    <th class="py-3 px-4 w-14 text-center">完成</th>
-                                    <th class="py-3 px-3 w-20">日期</th>
-                                    <th class="py-3 px-3 w-14 text-center">星期</th>
-                                    <th class="py-3 px-4">上午 09:30 – 12:00（2.5 hr）</th>
-                                    <th class="py-3 px-4">下午 14:00 – 15:30（1.5 hr）</th>
-                                </tr>
-                            </thead>
-                            <tbody id="imported-daily-tbody" class="divide-y divide-[#EDE6DD] text-xs sm:text-sm text-[#4A4036]">
-                                <!-- 由 JS 動態渲染 -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================== -->
-            <!-- 分頁 2.5：W1～W21 每週細部讀書計畫          -->
-            <!-- ========================================== -->
-            <section id="tab-weekly" class="tab-panel hidden space-y-4">
-                <div class="bg-white/95 rounded-3xl border border-[#E2D8CC] shadow-sm overflow-hidden">
-                    <div class="px-6 py-5 bg-gradient-to-r from-[#7B6B5C] to-[#9A8F77] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                        <div>
-                            <h2 class="text-lg font-bold flex items-center gap-2">
-                                <i data-lucide="calendar-range" class="w-5 h-5"></i>
-                                2027 年 1月～5月 每日細部讀書計畫（日期版）
-                            </h2>
-                            <p class="text-xs text-white/85 mt-0.5">已將 W1～W21 依「經濟(一、四)｜統計(二、五)｜貨銀(三)｜國經(六)」展開為每日日期，點擊即可勾選</p>
-                        </div>
-                        <span id="weekly-schedule-progress" class="text-xs font-semibold bg-white/20 px-3.5 py-1 rounded-full self-start sm:self-auto whitespace-nowrap">
-                            已完成 0 / 0 項
-                        </span>
-                    </div>
-
-                    <!-- 月份快速篩選列 -->
-                    <div class="px-6 py-3 bg-[#FAF8F5] border-b border-[#E2D8CC] flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-semibold text-[#8A7E71] mr-1">篩選月份：</span>
-                        <button onclick="filterWeeklyMonth('all')" data-month="all" class="week-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-[#7B6B5C] text-white transition-colors">全部 (1月–5月)</button>
-                        <button onclick="filterWeeklyMonth('1')" data-month="1" class="week-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white text-[#594F45] border border-[#E2D8CC] hover:bg-[#E2D8CC]/50 transition-colors">1月 (W1–W4)</button>
-                        <button onclick="filterWeeklyMonth('2')" data-month="2" class="week-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white text-[#594F45] border border-[#E2D8CC] hover:bg-[#E2D8CC]/50 transition-colors">2月 (W5–W8)</button>
-                        <button onclick="filterWeeklyMonth('3')" data-month="3" class="week-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white text-[#594F45] border border-[#E2D8CC] hover:bg-[#E2D8CC]/50 transition-colors">3月 (W9–W13)</button>
-                        <button onclick="filterWeeklyMonth('4')" data-month="4" class="week-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white text-[#594F45] border border-[#E2D8CC] hover:bg-[#E2D8CC]/50 transition-colors">4月 (W14–W17)</button>
-                        <button onclick="filterWeeklyMonth('5')" data-month="5" class="week-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white text-[#594F45] border border-[#E2D8CC] hover:bg-[#E2D8CC]/50 transition-colors">5月 (W18–W21)</button>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[680px]">
-                            <thead>
-                                <tr class="bg-[#F5F4F2] border-b border-[#E2D8CC] text-xs font-semibold text-[#594F45]">
-                                    <th class="py-3 px-4 w-14 text-center">完成</th>
-                                    <th class="py-3 px-3 w-24">日期</th>
-                                    <th class="py-3 px-3 w-14 text-center">星期</th>
-                                    <th class="py-3 px-3 w-24">科目</th>
-                                    <th class="py-3 px-4">當日進度內容</th>
-                                </tr>
-                            </thead>
-                            <tbody id="imported-weekly-tbody" class="divide-y divide-[#EDE6DD] text-xs sm:text-sm text-[#4A4036]">
-                                <!-- 由 JS 動態渲染 -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================== -->
-            <!-- 分頁 3：2027 階段性讀書與考試時程           -->
-            <!-- ========================================== -->
-            <section id="tab-phase" class="tab-panel hidden space-y-4">
-                <div class="bg-white/95 rounded-3xl border border-[#E2D8CC] shadow-sm overflow-hidden">
-                    <div class="px-6 py-5 bg-gradient-to-r from-[#9A8F77] to-[#BFB3A2] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                        <div>
-                            <h2 class="text-lg font-bold flex items-center gap-2">
-                                <i data-lucide="flag" class="w-5 h-5"></i>
-                                2027 階段性讀書與考試時程
-                            </h2>
-                            <p class="text-xs text-white/90 mt-0.5">116 年普考經建行政四等（含 3/9～3/18 報名提醒）</p>
-                        </div>
-                        <span id="phase-schedule-progress" class="text-xs font-semibold bg-white/20 px-3.5 py-1 rounded-full self-start sm:self-auto">
-                            已完成 0 / 8 階段
-                        </span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[640px]">
-                            <thead>
-                                <tr class="bg-[#F5F4F2] border-b border-[#E2D8CC] text-xs font-semibold text-[#594F45]">
-                                    <th class="py-3 px-4 w-14 text-center">達成</th>
-                                    <th class="py-3 px-4 w-48">日期區間</th>
-                                    <th class="py-3 px-4 w-44">階段</th>
-                                    <th class="py-3 px-4">讀書時段與核心任務</th>
-                                </tr>
-                            </thead>
-                            <tbody id="imported-phase-tbody" class="divide-y divide-[#EDE6DD] text-xs sm:text-sm text-[#4A4036]">
-                                <!-- 由 JS 動態渲染 -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================== -->
-            <!-- 分頁 4：考科章節進度追蹤                    -->
-            <!-- ========================================== -->
-            <section id="tab-subjects" class="tab-panel hidden space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <!-- ===== 2. 12/27 ~ 1/4 每日讀書課表 ===== -->
+            <section id="tab-daily" class="hidden space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white rounded-3xl border border-[#E2D8CC] p-6 shadow-sm">
                     <div>
-                        <h2 class="text-lg font-bold text-[#4A4036]">考科進度追蹤</h2>
-                        <p class="text-xs text-[#8A7E71]">113 年改制後四等經建行政（勾選各章節即時更新完成率）</p>
+                        <h2 class="text-xl font-bold text-[#4A4036]">12/27 ～ 1/4 每日讀書課表</h2>
+                        <p class="text-sm text-[#8B7D6E] mt-1">上午 09:30–12:00（2.5 hr）｜下午 14:00–15:30（1.5 hr），共 9 天。</p>
                     </div>
+                    <span id="daily-progress-text" class="px-4 py-1.5 rounded-full bg-[#F5F4F2] border border-[#DDD4C8] text-sm font-semibold text-[#5C4E42] self-start sm:self-auto">已完成 0 / 9 天</span>
                 </div>
-                <div id="subjects-container" class="space-y-4">
-                    <!-- 由 JS 動態渲染 -->
+
+                <div class="bg-white rounded-3xl border border-[#E2D8CC] overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[680px]">
+                            <thead>
+                                <tr class="bg-[#FAF8F5] border-b border-[#E2D8CC] text-xs font-bold text-[#6B5D50]">
+                                    <th class="py-3.5 px-4 w-16 text-center">完成</th>
+                                    <th class="py-3.5 px-4 w-28">日期 / 星期</th>
+                                    <th class="py-3.5 px-4">上午 09:30–12:00（2.5 hr）</th>
+                                    <th class="py-3.5 px-4">下午 14:00–15:30（1.5 hr）</th>
+                                </tr>
+                            </thead>
+                            <tbody id="daily-schedule-tbody" class="divide-y divide-[#EFE9E1] text-sm"></tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
 
-            <!-- ========================================== -->
-            <!-- 分頁 5：考前最後 30 天大複習衝刺表          -->
-            <!-- ========================================== -->
-            <section id="tab-sprint" class="tab-panel hidden space-y-4">
-                <div class="bg-white rounded-3xl border border-[#E2D8CC] shadow-sm overflow-hidden">
-                    <div class="px-6 py-5 bg-gradient-to-r from-[#7B6B5C] to-[#BFB3A2] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <!-- ===== 3. W1 ~ W21 日期版細部讀書計畫 ===== -->
+            <section id="tab-weekly" class="hidden space-y-5">
+                <div class="bg-white rounded-3xl border border-[#E2D8CC] p-6 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div>
-                            <h2 class="text-lg font-bold flex items-center gap-2">
-                                <i data-lucide="flame" class="w-5 h-5"></i>
-                                考前最後 30 天大複習衝刺計畫
-                            </h2>
-                            <p class="text-xs text-white/85 mt-0.5">2027/6/1 ～ 7/1｜4 週衝刺節奏搭配錯題本與歷屆試題</p>
+                            <h2 class="text-xl font-bold text-[#4A4036]">W1 ～ W21 日期版細部讀書計畫（1月～5月）</h2>
+                            <p class="text-sm text-[#8B7D6E] mt-1">經濟學（一、四）｜統計學（二、五）｜貨銀（三）｜國經（六），每一天皆可獨立勾選。</p>
                         </div>
-                        <span id="sprint-progress-badge" class="text-xs font-semibold bg-white/20 px-3.5 py-1 rounded-full self-start sm:self-auto">
-                            已完成 0 / 4 週
-                        </span>
+                        <span id="weekly-progress-text" class="px-4 py-1.5 rounded-full bg-[#F5F4F2] border border-[#DDD4C8] text-sm font-semibold text-[#5C4E42] self-start sm:self-auto">已完成 0 / 0 項</span>
                     </div>
-                    <div id="sprint-container" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- 由 JS 動態渲染 -->
+                    <!-- 月份篩選 -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="filterWeeklyMonth('all')" data-month="all" class="month-btn tab-active px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-[#E2D8CC] transition">全部</button>
+                        <button onclick="filterWeeklyMonth('1')" data-month="1" class="month-btn tab-inactive px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-[#E2D8CC] transition">1月 (W1–W4)</button>
+                        <button onclick="filterWeeklyMonth('2')" data-month="2" class="month-btn tab-inactive px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-[#E2D8CC] transition">2月 (W5–W8)</button>
+                        <button onclick="filterWeeklyMonth('3')" data-month="3" class="month-btn tab-inactive px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-[#E2D8CC] transition">3月 (W9–W13)</button>
+                        <button onclick="filterWeeklyMonth('4')" data-month="4" class="month-btn tab-inactive px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-[#E2D8CC] transition">4月 (W14–W17)</button>
+                        <button onclick="filterWeeklyMonth('5')" data-month="5" class="month-btn tab-inactive px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-[#E2D8CC] transition">5月 (W18–W21)</button>
                     </div>
                 </div>
+
+                <div id="weekly-date-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- ===== 4. 2027 階段性時程 ===== -->
+            <section id="tab-phases" class="hidden space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white rounded-3xl border border-[#E2D8CC] p-6 shadow-sm">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#4A4036]">2027/1/5 ～ 7/3 階段性讀書與考試時程</h2>
+                        <p class="text-sm text-[#8B7D6E] mt-1">掌握每個月份的備考重點與關鍵報名／考試日期。</p>
+                    </div>
+                    <span id="phase-progress-text" class="px-4 py-1.5 rounded-full bg-[#F5F4F2] border border-[#DDD4C8] text-sm font-semibold text-[#5C4E42] self-start sm:self-auto">已完成 0 / 8 階段</span>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-[#E2D8CC] overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[680px]">
+                            <thead>
+                                <tr class="bg-[#FAF8F5] border-b border-[#E2D8CC] text-xs font-bold text-[#6B5D50]">
+                                    <th class="py-3.5 px-4 w-16 text-center">完成</th>
+                                    <th class="py-3.5 px-4 w-44">日期區間</th>
+                                    <th class="py-3.5 px-4 w-44">階段</th>
+                                    <th class="py-3.5 px-4">讀書時段與核心任務</th>
+                                </tr>
+                            </thead>
+                            <tbody id="phase-schedule-tbody" class="divide-y divide-[#EFE9E1] text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 5. 考科書單與章節進度 ===== -->
+            <section id="tab-subjects" class="hidden space-y-5">
+                <div class="bg-white rounded-3xl border border-[#E2D8CC] p-6 shadow-sm">
+                    <h2 class="text-xl font-bold text-[#4A4036]">考科進度與專屬書單</h2>
+                    <p class="text-sm text-[#8B7D6E] mt-1">已整合您購買的 5 本參考書，點擊考科即可展開勾選章節。</p>
+                </div>
+                <div id="subjects-container" class="space-y-4"></div>
+            </section>
+
+            <!-- ===== 6. 最後 30 天大複習衝刺表 ===== -->
+            <section id="tab-sprint" class="hidden space-y-5">
+                <div class="bg-white rounded-3xl border border-[#E2D8CC] p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#4A4036]">考前最後 30 天大複習衝刺表</h2>
+                        <p class="text-sm text-[#8B7D6E] mt-1">以 4 週為單位，從全科掃盲、刷題補強到全真模擬考。</p>
+                    </div>
+                    <span id="sprint-progress-text" class="px-4 py-1.5 rounded-full bg-[#F5F4F2] border border-[#DDD4C8] text-sm font-semibold text-[#5C4E42] self-start sm:self-auto">已完成 0 / 0 項</span>
+                </div>
+                <div id="sprint-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </section>
 
         </main>
-
-        <!-- 頁尾 -->
-        <footer class="border-t border-[#E2D8CC] bg-white/60 py-4 text-center text-xs text-[#9A8F77]">
-            Hattie 專屬經建行政四等讀書計畫｜所有進度皆自動儲存於瀏覽器 LocalStorage
-        </footer>
     </div>
 
-    <!-- ========================================== -->
-    <!-- JavaScript 邏輯控制                        -->
-    <!-- ========================================== -->
-    <script>
-        // --- 儲存鍵值定義 ---
-        const AUTH_KEY = 'econ_admin_logged_in_v1';
-        const CHECK_KEY = 'hattie_imported_schedule_checks_v1';
-        const WEEKLY_KEY = 'hattie_weekly_plan_checks_v1';
-        const SUBJECT_KEY = 'hattie_subject_checks_v1';
-        const SPRINT_KEY = 'hattie_sprint_checks_v1';
+    <!-- ==================== 彈出式機械音計算機 ==================== -->
+    <div id="calc-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-xs">
+        <div class="w-full max-w-xs bg-[#FAF8F5] rounded-3xl border border-[#DDD4C8] shadow-2xl overflow-hidden">
+            <!-- 標題列 -->
+            <div class="flex items-center justify-between px-4 py-3 bg-[#E2D8CC]/60 border-b border-[#DDD4C8]">
+                <span class="text-sm font-bold text-[#5C4E42]">簡易計算機</span>
+                <div class="flex items-center gap-1.5">
+                    <button id="calc-sound-btn" onclick="toggleCalcSound()" title="切換機械按鍵音效"
+                        class="w-8 h-8 rounded-lg hover:bg-[#DDD4C8] flex items-center justify-center text-[#5C4E42] transition">
+                        <span id="calc-sound-icon" class="text-sm">🔊</span>
+                    </button>
+                    <button onclick="toggleCalculator()"
+                        class="w-8 h-8 rounded-lg hover:bg-[#DDD4C8] flex items-center justify-center text-[#5C4E42] font-bold transition">✕</button>
+                </div>
+            </div>
+            <!-- 顯示螢幕（點擊可喚起手機鍵盤） -->
+            <div onclick="focusMobileCalcInput()" class="p-4 bg-white border-b border-[#E2D8CC] cursor-text relative">
+                <div id="calc-history" class="text-right text-xs text-[#9E9082] h-4 truncate"></div>
+                <div id="calc-display" class="text-right text-3xl font-bold text-[#4A4036] tracking-wider overflow-x-auto no-scrollbar mt-1">0</div>
+                <input id="calc-mobile-input" type="text" inputmode="decimal" autocomplete="off"
+                    class="absolute opacity-0 pointer-events-none w-0 h-0">
+                <p class="text-[10px] text-[#A89B8C] text-right mt-1">支援鍵盤輸入 ｜ 點此喚起手機鍵盤</p>
+            </div>
+            <!-- 按鍵區 -->
+            <div class="p-3 grid grid-cols-4 gap-2 text-base font-semibold">
+                <button onclick="calcClear()" class="py-3 rounded-xl bg-[#E2D8CC] hover:bg-[#D5C9B9] text-[#5C4E42] active:scale-95 transition">C</button>
+                <button onclick="calcBackspace()" class="py-3 rounded-xl bg-[#E2D8CC] hover:bg-[#D5C9B9] text-[#5C4E42] active:scale-95 transition">⌫</button>
+                <button onclick="calcInput('sqrt')" class="py-3 rounded-xl bg-[#E2D8CC] hover:bg-[#D5C9B9] text-[#5C4E42] active:scale-95 transition">√</button>
+                <button onclick="calcInput('/')" class="py-3 rounded-xl bg-[#9A8F77] hover:bg-[#8A7F68] text-white active:scale-95 transition">÷</button>
 
-        // --- 1. 匯入的 12/22 ~ 1/4 每日讀書課表 ---
+                <button onclick="calcInput('7')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">7</button>
+                <button onclick="calcInput('8')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">8</button>
+                <button onclick="calcInput('9')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">9</button>
+                <button onclick="calcInput('*')" class="py-3 rounded-xl bg-[#9A8F77] hover:bg-[#8A7F68] text-white active:scale-95 transition">×</button>
+
+                <button onclick="calcInput('4')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">4</button>
+                <button onclick="calcInput('5')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">5</button>
+                <button onclick="calcInput('6')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">6</button>
+                <button onclick="calcInput('-')" class="py-3 rounded-xl bg-[#9A8F77] hover:bg-[#8A7F68] text-white active:scale-95 transition">−</button>
+
+                <button onclick="calcInput('1')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">1</button>
+                <button onclick="calcInput('2')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">2</button>
+                <button onclick="calcInput('3')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">3</button>
+                <button onclick="calcInput('+')" class="py-3 rounded-xl bg-[#9A8F77] hover:bg-[#8A7F68] text-white active:scale-95 transition">+</button>
+
+                <button onclick="calcInput('%')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#5C4E42] active:scale-95 transition">%</button>
+                <button onclick="calcInput('0')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">0</button>
+                <button onclick="calcInput('.')" class="py-3 rounded-xl bg-white hover:bg-[#EFE9E1] border border-[#E2D8CC] text-[#4A4036] active:scale-95 transition">.</button>
+                <button onclick="calcEvaluate()" class="py-3 rounded-xl bg-[#7B6B5C] hover:bg-[#6A5C4E] text-white active:scale-95 transition">=</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 登出確認視窗 ==================== -->
+    <div id="logout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-xs">
+        <div class="w-full max-w-sm bg-white rounded-3xl border border-[#E2D8CC] shadow-2xl p-6 text-center">
+            <h3 class="text-lg font-bold text-[#4A4036]">確定要登出嗎？</h3>
+            <p class="text-sm text-[#8B7D6E] mt-2">所有的讀書進度都已自動儲存，下次登入即可繼續使用。</p>
+            <div class="flex items-center gap-3 mt-6">
+                <button onclick="closeLogoutModal()" class="flex-1 py-2.5 rounded-xl bg-[#F5F4F2] hover:bg-[#E2D8CC] text-[#5C4E42] font-semibold transition">取消</button>
+                <button onclick="confirmLogout()" class="flex-1 py-2.5 rounded-xl bg-[#7B6B5C] hover:bg-[#6A5C4E] text-white font-semibold transition">確定登出</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'hattie_study_plan_v5';
+        const AUTH_KEY = 'hattie_study_logged_in';
+
+        // --- 1. 匯入的 12/27 ~ 1/4 每日讀書課表 ---
         const IMPORTED_DAILY_SCHEDULE = [
-            { id: 'd-1222', date: '12/22', weekday: '二', morning: '經濟學：《徐喬》第 1 章（導論、生產可能曲線、機會成本）', afternoon: '貨銀：《完全制霸》第 1 章（貨幣功能與定義）', isRest: false },
-            { id: 'd-1223', date: '12/23', weekday: '三', morning: '統計學：課本（敘述統計：平均數、變異數、標準差）', afternoon: '國經：認識生產可能曲線（PPC）與比較利益基本概念', isRest: false },
-            { id: 'd-1224', date: '12/24', weekday: '四', morning: '經濟學：《徐喬》第 2 章（供需法則、市場均衡與移動）', afternoon: '貨銀：《完全制霸》第 2 章（金融體系與直接/間接金融）', isRest: false },
-            { id: 'd-1225', date: '12/25', weekday: '五', morning: '統計學：課本（機率論基本觀念）＋ 確認國考計算機按鍵', afternoon: '國經：比較利益計算練習（誰出口、誰進口、貿易條件）', isRest: false },
-            { id: 'd-1226', date: '12/26', weekday: '六', morning: '經濟學：《徐喬》第 2 章（價格彈性計算與應用）', afternoon: '貨銀＋國經：整理本週名詞筆記、把供需與 PPC 圖再畫一次', isRest: false },
-            { id: 'd-1227', date: '12/27', weekday: '日', morning: '完全休息', afternoon: '完全休息', isRest: true },
+            { id: 'd-1227', date: '12/27', weekday: '日', morning: '經濟學：《徐喬》第 1 章（導論、生產可能曲線、機會成本）', afternoon: '貨銀：《完全制霸》第 1 章（貨幣功能與定義）', isRest: false },
             { id: 'd-1228', date: '12/28', weekday: '一', morning: '經濟學：《徐喬》第 3 章（消費者行為：邊際效用、無異曲線）', afternoon: '貨銀：《完全制霸》第 3 章（商業銀行與存款貨幣創造）', isRest: false },
             { id: 'd-1229', date: '12/29', weekday: '二', morning: '統計學：課本（隨機變數與常用離散機率分配）', afternoon: '國經：認識 H-O 模型基本觀念（要素稟賦理論）', isRest: false },
             { id: 'd-1230', date: '12/30', weekday: '三', morning: '經濟學：《徐喬》第 3 章（預算線、消費者均衡）＋ 做基礎題', afternoon: '貨銀：《完全制霸》第 4 章（貨幣供給乘數 M=m×B）', isRest: false },
@@ -570,855 +422,452 @@
             { id: 'd-0104', date: '1/4', weekday: '一', morning: '經濟學：總檢視第 1～3 章錯題與圖形', afternoon: '貨銀：預習《完全制霸》第 10 章（央行體制與貨幣政策工具）', isRest: false }
         ];
 
-        // --- 2. 匯入的 W1～W21 每週細部讀書計畫 ---
-        const IMPORTED_WEEKLY_PLAN = [
-            // 1 月
-            { id: 'W1', month: '1', label: 'W1 1/5–1/9', econ: '生產理論（短/長期生產函數、邊際報酬遞減）', stat: '連續型機率分配（常態、標準常態 Z 值複習）', money: '利率行為（債券價格與利率反向關係、費雪方程式）', intl: '關稅福利分析（小國關稅圖：CS/PS/關稅收入/無謂損失）' },
-            { id: 'W2', month: '1', label: 'W2 1/12–1/16', econ: '成本理論（TC/AC/MC 曲線關係、長期平均成本 LAC）', stat: '抽樣分配（中央極限定理 CLT、樣本平均數分配）', money: '利率期限結構（預期理論、市場區隔、流動性溢酬）', intl: '輸入配額（Quota）與關稅效果比較圖形' },
-            { id: 'W3', month: '1', label: 'W3 1/19–1/23', econ: '生產與成本混合計算練習（《徐喬》例題演練）', stat: '卡方 (χ²)、t 分配與 F 分配查表練習', money: '簡單凱因斯與 IS-LM 模型導出與圖形', intl: '出口補貼、傾銷與反傾銷稅基本概念' },
-            { id: 'W4', month: '1', label: 'W4 1/26–1/30', econ: '總複習：供需彈性＋消費者行為＋生產成本（刷 25 題選擇）', stat: '抽樣分配基礎題（《試題大補帖》挑 3 題演練）', money: 'IS-LM 政策分析（擴張財政 vs 貨幣政策、排擠效果）', intl: '複習比較利益、H-O 模型與關稅福利圖' },
-            // 2 月
-            { id: 'W5', month: '2', label: 'W5 2/2–2/6', econ: '完全競爭市場（短期均衡、歇業點、長期均衡）', stat: '點估計性質（不偏性、有效性、一致性、MLE 概念）', money: 'AD-AS 模型導出與總體均衡', intl: '國際收支表（BOP）架構（經常帳、金融帳、資本帳）' },
-            { id: 'W6', month: '2', label: 'W6 2/9–2/13', econ: '獨占市場（MR=MC、無謂損失、一二三級價格歧視）', stat: '區間估計（一）：單一母體平均數 μ 信賴區間（大/小樣本）', money: 'AD-AS 分析：需求拉動通膨 vs 停滯性通膨', intl: '外匯市場供需圖（本幣升值/貶值對進出口影響）' },
-            { id: 'W7', month: '2', label: 'W7 2/16–2/20', econ: '獨占性競爭與寡占（拗折需求曲線、賽局理論 Nash 均衡）', stat: '區間估計（二）：兩母體平均數差、母體比例 p 信賴區間', money: '貨幣政策工具（公開市場操作、重貼現率、法定準備率）', intl: '購買力平價說（PPP：絕對與相對 PPP）' },
-            { id: 'W8', month: '2', label: 'W8 2/23–2/27', econ: '市場失靈（外部性、公共財、資訊不對稱）', stat: '信賴區間綜合演練（《試題大補帖》用國考計算機算 4 題）', money: '貨幣政策傳遞管道與目標（中間目標、操作目標）', intl: '拋補／未拋補利率平價說（CIP / UIP）' },
-            // 3 月
-            { id: 'W9', month: '3', label: 'W9 3/2–3/6', econ: '總體經濟：GDP 衡量（支出法/所得法）、實質/名目 GDP', stat: '假設檢定（一）：檢定 5 步驟、型 I/型 II 錯誤、p 值', money: '央行獨立性、台灣央行與 Fed 政策機制比較', intl: '固定匯率 vs 浮動匯率制度優缺點比較' },
-            { id: 'W10', month: '3', label: 'W10 3/9–3/13', econ: '簡單凱因斯乘數（消費函數、政府支出/租稅/平衡預算乘數）', stat: '假設檢定（二）：單一母體平均數與比例檢定', money: '通貨膨脹理論與菲立浦曲線（短期/長期移動）', intl: '蒙代爾－弗萊明模型（IS-LM-BP）基本架構' },
-            { id: 'W11', month: '3', label: 'W11 3/16–3/20', econ: '總體 IS-LM 與 AD-AS 模型複習（連結貨銀觀念）', stat: '假設檢定（三）：兩母體平均數差檢定（成對/獨立）', money: '商業銀行資產負債管理、資本適足率（Basel III）', intl: '開放經濟下的財政與貨幣政策有效性（固定/浮動）' },
-            { id: 'W12', month: '3', label: 'W12 3/23–3/27', econ: '失業與通膨、經濟成長模型（Solow 概念）', stat: '卡方檢定（適合度檢定、獨立性檢定）演練', money: '金融海嘯成因、資訊不對稱（逆選擇/道德風險）', intl: '國際貨幣制度演變與區域經濟整合（關稅同盟）' },
-            { id: 'W13', month: '3', label: 'W13 3/30–4/3', econ: '第一輪總檢視：盤點經濟學最不熟的 3 個章節', stat: '假設檢定綜合演練（《試題大補帖》算 4 題）', money: '貨銀十大命題重點總整理', intl: '國經四象限與所有必畫圖形總整理' },
-            // 4 月
-            { id: 'W14', month: '4', label: 'W14 4/6–4/10', econ: '阿摩刷 114、113 年普考選擇題＋訂正', stat: '變異數分析（ANOVA）：單因子 ANOVA 表填寫與 F 檢定', money: '申論練寫 2 題：貨幣供給乘數計算＋IS-LM 政策分析', intl: '申論練寫 2 題：關稅福利效果＋比較利益計算' },
-            { id: 'W15', month: '4', label: 'W15 4/13–4/17', econ: '阿摩刷 114、113 年地特四等選擇題＋訂正', stat: '簡單線性迴歸（一）：斜率 b₁、截距 b₀ 計算與解釋', money: '申論練寫 2 題：AD-AS 停滯性通膨＋央行三大工具', intl: '申論練寫 2 題：PPP 計算＋外匯供需圖分析' },
-            { id: 'W16', month: '4', label: 'W16 4/20–4/24', econ: '阿摩刷 112、111 年普考選擇題＋訂正', stat: '簡單線性迴歸（二）：相關係數 r、判定係數 R²', money: '申論練寫 2 題：利率期限結構＋銀行風險管理', intl: '申論練寫 2 題：關稅 vs 配額比較＋匯率制度選擇' },
-            { id: 'W17', month: '4', label: 'W17 4/27–5/1', econ: '阿摩刷 112、111 年地特四等選擇題＋訂正', stat: '迴歸分析與 ANOVA 綜合題（《試題大補帖》計算機速算）', money: '申論練寫 2 題：菲立浦曲線＋金融創新／ETF 概念', intl: '申論練寫 2 題：IS-LM-BP 政策有效性＋BOP 帳目' },
-            // 5 月
-            { id: 'W18', month: '5', label: 'W18 5/4–5/8', econ: '阿摩刷 110、109 年普考選擇題＋建立「錯題本」', stat: '《試題大補帖》二刷：區間估計＋假設檢定（各 4 題）', money: '整理 2026–2027 台灣央行與美國 Fed 利率決策時事', intl: '整理 美國關稅政策、台幣匯率波動對出口影響' },
-            { id: 'W19', month: '5', label: 'W19 5/11–5/15', econ: '阿摩刷 110、109 年地特四等選擇題＋補齊錯題', stat: '《試題大補帖》二刷：卡方檢定＋ANOVA（各 3 題）', money: '歷屆普考貨銀近 3 年申論題：限時列大綱＋畫圖', intl: '歷屆普考國經近 3 年申論題：限時列大綱＋畫圖' },
-            { id: 'W20', month: '5', label: 'W20 5/18–5/22', econ: '阿摩刷 108、107 年普考／地特＋檢視常錯章節', stat: '《試題大補帖》二刷：簡單線性迴歸＋相關係數', money: '歷屆地特四等貨銀近 3 年申論題：限時列大綱＋畫圖', intl: '歷屆地特四等國經近 3 年申論題：限時列大綱＋畫圖' },
-            { id: 'W21', month: '5', label: 'W21 5/25–5/29', econ: '錯題本重做第一輪（目標：近 5 年選擇題達 86 分+）', stat: '製作 2 張 A4「統計公式＋查表防錯清單」', money: '整理「貨銀必考 12 張圖形」精簡小冊', intl: '整理「國經必考 10 張圖形＋比較表」精簡小冊' }
-        ];
-        let currentWeeklyMonth = 'all';
-
-        // --- 3. 匯入的 2027 階段性讀書與考試時程 ---
-        const IMPORTED_PHASE_SCHEDULE = [
-            { id: 'p-1', range: '2027/1/5 ～ 1/31', stage: '打底期（第一個月）', task: '平日 19:30–21:00 / 週六 4 hr / 週日休。順推四科課本進度（經濟進入生產與成本、統計進入抽樣分配、貨銀進入利率與 IS-LM、國經進入關稅福利分析）' },
-            { id: 'p-2', range: '2027/2/1 ～ 2/28', stage: '打底期（第二個月）', task: '維持同作息。經濟進入市場結構（完全競爭/獨占）、統計進入區間估計（信賴區間）、貨銀進入 AD-AS 模型' },
+        // --- 2. 2027/1/5 ~ 7/3 階段性讀書與考試時程 ---
+        const PHASE_SCHEDULE = [
+            { id: 'p-1', range: '2027/1/5 ～ 1/31', stage: '打底期（第一個月）', task: '平日 19:30–21:00 / 週六 4 hr / 週日休。順推四科課本進度（經濟進入生產與成本、統計進入抽樣分配、貨銀進入利率與 IS-LM、國經進入關稅福利分析）', highlight: false },
+            { id: 'p-2', range: '2027/2/1 ～ 2/28', stage: '打底期（第二個月）', task: '維持同作息。經濟進入市場結構（完全競爭/獨占）、統計進入區間估計（信賴區間）、貨銀進入 AD-AS 模型', highlight: false },
             { id: 'p-3', range: '2027/3/1 ～ 3/31', stage: '打底期（完讀收尾）', task: '★ 3/9（二）～ 3/18（四）普考報名。經濟進入總體經濟（GDP/乘數）、統計進入假設檢定、國經進入外匯市場與匯率決定', highlight: true },
-            { id: 'p-4', range: '2027/4/1 ～ 4/30', stage: '強化題庫期（一）', task: '統計進攻 ANOVA 與簡單線性迴歸；經濟開始大量刷近 5 年普考／地特選擇題；貨銀與國經每週練寫 2 題申論大綱' },
-            { id: 'p-5', range: '2027/5/1 ～ 5/31', stage: '強化題庫期（二）', task: '完整刷完近 5～8 年經濟學考古題並建立錯題本；《統計試題大補帖》二刷；貨銀與國經整理近期央行與 Fed 利率時事' },
-            { id: 'p-6', range: '2027/6/1 ～ 6/25', stage: '最後一個月大複習', task: '只讀錯題本、統計公式表、貨銀與國經常考圖形集；計時模擬考試時間寫完整歷屆試題' },
-            { id: 'p-7', range: '2027/6/26 ～ 7/1', stage: '考前黃金記憶期', task: '調整作息配合早上 9:00 考試；確認准考證、身分證、國考計算機與備用電池' },
-            { id: 'p-8', range: '2027/7/2（五）～ 7/3（六）', stage: '★ 116 年普考筆試', task: '正式上戰場（經建行政四等）', isExam: true }
+            { id: 'p-4', range: '2027/4/1 ～ 4/30', stage: '強化題庫期（一）', task: '統計進攻 ANOVA 與簡單線性迴歸；經濟開始大量刷近 5 年普考／地特選擇題；貨銀與國經每週練寫 2 題申論大綱', highlight: false },
+            { id: 'p-5', range: '2027/5/1 ～ 5/31', stage: '強化題庫期（二）', task: '完整刷完近 5～8 年經濟學考古題並建立錯題本；《統計試題大補帖》二刷；貨銀與國經整理近期央行與 Fed 利率時事', highlight: false },
+            { id: 'p-6', range: '2027/6/1 ～ 6/25', stage: '最後一個月大複習', task: '只讀錯題本、統計公式表、貨銀與國經常考圖形集；計時模擬考試時間寫完整歷屆試題', highlight: false },
+            { id: 'p-7', range: '2027/6/26 ～ 7/1', stage: '考前黃金記憶期', task: '調整作息配合早上 9:00 考試；確認准考證、身分證、國考計算機與備用電池', highlight: false },
+            { id: 'p-8', range: '2027/7/2（五）～ 7/3（六）', stage: '★ 116 年普考筆試', task: '正式上戰場（經建行政四等）', highlight: true }
         ];
 
-        // --- 4. 考科章節資料（113 年改制後四等經建行政） ---
-        const SUBJECTS_DATA = [
+        // --- 3. W1 ~ W21 原始資料並自動轉為日期版 ---
+        const RAW_WEEKS = [
+            { w: 'W1', m: '1', start: '1/5', econ: '生產理論（短/長期生產函數、邊際報酬遞減）', stat: '連續型機率分配（常態、標準常態 Z 值複習）', mb: '利率行為（債券價格與利率反向關係、費雪方程式）', ie: '關稅福利分析（小國關稅圖：CS/PS/關稅收入/無謂損失）' },
+            { w: 'W2', m: '1', start: '1/12', econ: '成本理論（TC/AC/MC 曲線關係、長期平均成本 LAC）', stat: '抽樣分配（中央極限定理 CLT、樣本平均數分配）', mb: '利率期限結構（預期理論、市場區隔、流動性溢酬）', ie: '輸入配額（Quota）與關稅效果比較圖形' },
+            { w: 'W3', m: '1', start: '1/19', econ: '生產與成本混合計算練習（《徐喬》例題演練）', stat: '卡方 (χ²)、t 分配與 F 分配查表練習', mb: '簡單凱因斯與 IS-LM 模型導出與圖形', ie: '出口補貼、傾銷與反傾銷稅基本概念' },
+            { w: 'W4', m: '1', start: '1/26', econ: '總複習：供需彈性＋消費者行為＋生產成本（刷 25 題選擇）', stat: '抽樣分配基礎題（《試題大補帖》挑 3 題演練）', mb: 'IS-LM 政策分析（擴張財政 vs 貨幣政策、排擠效果）', ie: '複習比較利益、H-O 模型與關稅福利圖' },
+            { w: 'W5', m: '2', start: '2/2', econ: '完全競爭市場（短期均衡、歇業點、長期均衡）', stat: '點估計性質（不偏性、有效性、一致性、MLE 概念）', mb: 'AD-AS 模型導出與總體均衡', ie: '國際收支表（BOP）架構（經常帳、金融帳、資本帳）' },
+            { w: 'W6', m: '2', start: '2/9', econ: '獨占市場（MR=MC、無謂損失、一二三級價格歧視）', stat: '區間估計（一）：單一母體平均數 μ 信賴區間（大/小樣本）', mb: 'AD-AS 分析：需求拉動通膨 vs 停滯性通膨', ie: '外匯市場供需圖（本幣升值/貶值對進出口影響）' },
+            { w: 'W7', m: '2', start: '2/16', econ: '獨占性競爭與寡占（拗折需求曲線、賽局理論 Nash 均衡）', stat: '區間估計（二）：兩母體平均數差、母體比例 p 信賴區間', mb: '貨幣政策工具（公開市場操作、重貼現率、法定準備率）', ie: '購買力平價說（PPP：絕對與相對 PPP）' },
+            { w: 'W8', m: '2', start: '2/23', econ: '市場失靈（外部性、公共財、資訊不對稱）', stat: '信賴區間綜合演練（《試題大補帖》用國考計算機算 4 題）', mb: '貨幣政策傳遞管道與目標（中間目標、操作目標）', ie: '拋補／未拋補利率平價說（CIP / UIP）' },
+            { w: 'W9', m: '3', start: '3/2', econ: '總體經濟：GDP 衡量（支出法/所得法）、實質/名目 GDP', stat: '假設檢定（一）：檢定 5 步驟、型 I/型 II 錯誤、p 值', mb: '央行獨立性、台灣央行與 Fed 政策機制比較', ie: '固定匯率 vs 浮動匯率制度優缺點比較' },
+            { w: 'W10', m: '3', start: '3/9', econ: '簡單凱因斯乘數（消費函數、政府支出/租稅/平衡預算乘數）', stat: '假設檢定（二）：單一母體平均數與比例檢定', mb: '通貨膨脹理論與菲立浦曲線（短期/長期移動）', ie: '蒙代爾－弗萊明模型（IS-LM-BP）基本架構' },
+            { w: 'W11', m: '3', start: '3/16', econ: '總體 IS-LM 與 AD-AS 模型複習（連結貨銀觀念）', stat: '假設檢定（三）：兩母體平均數差檢定（成對/獨立）', mb: '商業銀行資產負債管理、資本適足率（Basel III）', ie: '開放經濟下的財政與貨幣政策有效性（固定/浮動）' },
+            { w: 'W12', m: '3', start: '3/23', econ: '失業與通膨、經濟成長模型（Solow 概念）', stat: '卡方檢定（適合度檢定、獨立性檢定）演練', mb: '金融海嘯成因、資訊不對稱（逆選擇/道德風險）', ie: '國際貨幣制度演變與區域經濟整合（關稅同盟）' },
+            { w: 'W13', m: '3', start: '3/30', econ: '第一輪總檢視：盤點經濟學最不熟的 3 個章節', stat: '假設檢定綜合演練（《試題大補帖》算 4 題）', mb: '貨銀十大命題重點總整理', ie: '國經四象限與所有必畫圖形總整理' },
+            { w: 'W14', m: '4', start: '4/6', econ: '阿摩刷 114、113 年普考選擇題＋訂正', stat: '變異數分析（ANOVA）：單因子 ANOVA 表填寫與 F 檢定', mb: '申論練寫 2 題：貨幣供給乘數計算＋IS-LM 政策分析', ie: '申論練寫 2 題：關稅福利效果＋比較利益計算' },
+            { w: 'W15', m: '4', start: '4/13', econ: '阿摩刷 114、113 年地特四等選擇題＋訂正', stat: '簡單線性迴歸（一）：斜率 b₁、截距 b₀ 計算與解釋', mb: '申論練寫 2 題：AD-AS 停滯性通膨＋央行三大工具', ie: '申論練寫 2 題：PPP 計算＋外匯供需圖分析' },
+            { w: 'W16', m: '4', start: '4/20', econ: '阿摩刷 112、111 年普考選擇題＋訂正', stat: '簡單線性迴歸（二）：相關係數 r、判定係數 R²', mb: '申論練寫 2 題：利率期限結構＋銀行風險管理', ie: '申論練寫 2 題：關稅 vs 配額比較＋匯率制度選擇' },
+            { w: 'W17', m: '4', start: '4/27', econ: '阿摩刷 112、111 年地特四等選擇題＋訂正', stat: '迴歸分析與 ANOVA 綜合題（《試題大補帖》計算機速算）', mb: '申論練寫 2 題：菲立浦曲線＋金融創新／ETF 概念', ie: '申論練寫 2 題：IS-LM-BP 政策有效性＋BOP 帳目' },
+            { w: 'W18', m: '5', start: '5/4', econ: '阿摩刷 110、109 年普考選擇題＋建立「錯題本」', stat: '《試題大補帖》二刷：區間估計＋假設檢定（各 4 題）', mb: '整理 2026–2027 台灣央行與美國 Fed 利率決策時事', ie: '整理 美國關稅政策、台幣匯率波動對出口影響' },
+            { w: 'W19', m: '5', start: '5/11', econ: '阿摩刷 110、109 年地特四等選擇題＋補齊錯題', stat: '《試題大補帖》二刷：卡方檢定＋ANOVA（各 3 題）', mb: '歷屆普考貨銀近 3 年申論題：限時列大綱＋畫圖', ie: '歷屆普考國經近 3 年申論題：限時列大綱＋畫圖' },
+            { w: 'W20', m: '5', start: '5/18', econ: '阿摩刷 108、107 年普考／地特＋檢視常錯章節', stat: '《試題大補帖》二刷：簡單線性迴歸＋相關係數', mb: '歷屆地特四等貨銀近 3 年申論題：限時列大綱＋畫圖', ie: '歷屆地特四等國經近 3 年申論題：限時列大綱＋畫圖' },
+            { w: 'W21', m: '5', start: '5/25', econ: '錯題本重做第一輪（目標：近 5 年選擇題達 86 分+）', stat: '製作 2 張 A4「統計公式＋查表防錯清單」', mb: '整理「貨銀必考 12 張圖形」精簡小冊', ie: '整理「國經必考 10 張圖形＋比較表」精簡小冊' }
+        ];
+
+        function addDaysStr(md, offset) {
+            const [m, d] = md.split('/').map(Number);
+            const dt = new Date(2027, m - 1, d + offset);
+            return `${dt.getMonth() + 1}/${dt.getDate()}`;
+        }
+
+        const WEEKLY_DATE_ITEMS = [];
+        RAW_WEEKS.forEach(rw => {
+            WEEKLY_DATE_ITEMS.push({ id: `${rw.w}-mon`, week: rw.w, month: rw.m, date: addDaysStr(rw.start, -1), day: '一', subject: '經濟學', color: 'bg-[#7B6B5C]/15 text-[#5C4E42]', content: rw.econ + '（進度 A）' });
+            WEEKLY_DATE_ITEMS.push({ id: `${rw.w}-tue`, week: rw.w, month: rw.m, date: rw.start, day: '二', subject: '統計學', color: 'bg-[#9A8F77]/20 text-[#5C5340]', content: rw.stat + '（觀念/例題）' });
+            WEEKLY_DATE_ITEMS.push({ id: `${rw.w}-wed`, week: rw.w, month: rw.m, date: addDaysStr(rw.start, 1), day: '三', subject: '貨銀', color: 'bg-[#BFB3A2]/30 text-[#5C4E42]', content: rw.mb });
+            WEEKLY_DATE_ITEMS.push({ id: `${rw.w}-thu`, week: rw.w, month: rw.m, date: addDaysStr(rw.start, 2), day: '四', subject: '經濟學', color: 'bg-[#7B6B5C]/15 text-[#5C4E42]', content: rw.econ + '（練習/複習）' });
+            WEEKLY_DATE_ITEMS.push({ id: `${rw.w}-fri`, week: rw.w, month: rw.m, date: addDaysStr(rw.start, 3), day: '五', subject: '統計學', color: 'bg-[#9A8F77]/20 text-[#5C5340]', content: rw.stat + '（演練/查表）' });
+            WEEKLY_DATE_ITEMS.push({ id: `${rw.w}-sat`, week: rw.w, month: rw.m, date: addDaysStr(rw.start, 4), day: '六', subject: '國經', color: 'bg-[#E2D8CC] text-[#5C4E42]', content: rw.ie });
+        });
+
+        // --- 4. 考科與專屬書單 ---
+        const SUBJECTS = [
             {
-                id: 'econ',
-                name: '經濟學概要（全測驗）',
-                books: '徐喬《讀懂經濟學》',
-                accent: '#7B6B5C',
-                chapters: ['導論、生產可能曲線、機會成本', '供需法則、市場均衡與彈性', '消費者行為與無異曲線', '生產理論與成本理論', '市場結構（完競、獨占、寡占）', '總體經濟：GDP 與簡單凱因斯', 'IS-LM 與 AD-AS 模型', '失業、通膨與經濟成長']
+                id: 'econ', name: '經濟學概要', books: ['徐喬《讀懂經濟學》（志光）'],
+                chapters: ['導論、PPC 與機會成本', '供需法則與彈性', '消費者行為理論', '生產與成本理論', '完全競爭與獨占市場', '寡占、賽局與市場失靈', 'GDP 衡量與簡單凱因斯乘數', 'IS-LM 與 AD-AS 總體模型', '失業、通膨與經濟成長']
             },
             {
-                id: 'stat',
-                name: '統計學概要（全申論）',
-                books: '吳迪《讀懂統計學》＋ 百官網《2026 試題大補帖》',
-                accent: '#9A8F77',
-                chapters: ['敘述統計與機率論', '隨機變數與常用分配', '常態分配與抽樣分配', '點估計與區間估計', '假設檢定與型 I/II 錯誤', '卡方檢定', '變異數分析（ANOVA）', '簡單線性迴歸與相關分析']
+                id: 'stat', name: '統計學概要', books: ['吳迪《讀懂統計學》（志光）', '《2026試題大補帖：統計學 (110~114申論)》（百官網）'],
+                chapters: ['敘述統計與機率論', '離散與連續型機率分配', '抽樣分配與中央極限定理', '點估計與區間估計', '假設檢定（單一/兩母體）', '卡方檢定與變異數分析 ANOVA', '簡單線性迴歸與相關係數']
             },
             {
-                id: 'money',
-                name: '貨幣銀行學概要（全申論）',
-                books: '蔡經緯《重點整理》＋《申論題完全制霸》',
-                accent: '#BFB3A2',
-                chapters: ['貨幣功能、定義與金融體系', '商業銀行與存款貨幣創造', '貨幣供給乘數', '利率理論與期限結構', 'IS-LM 與 AD-AS 政策分析', '中央銀行體制與貨幣政策工具', '通貨膨脹與菲立浦曲線', '銀行風險管理與金融時事']
-            },
-            {
-                id: 'law_eng',
-                name: '法學知識與英文（共同科目）',
-                books: '歷屆選擇題刷題本 / 阿摩線上測驗',
-                accent: '#A99C8E',
-                chapters: ['中華民國憲法與增修條文', '法學緒論（民法/刑法/行政法重點）', '英文單字與片語', '英文克漏字與閱讀測驗']
-            },
-            {
-                id: 'chinese',
-                name: '國文（共同科目）',
-                books: '歷屆試題與作文範本',
-                accent: '#8E7D6A',
-                chapters: ['選擇題（白話閱讀與文言理解）', '短文寫作練習', '長篇作文架構與名言佳句']
+                id: 'mb', name: '貨幣銀行學概要', books: ['蔡經緯《貨銀重點整理》（高點）', '蔡經緯《貨銀申論題完全制霸》（高點）'],
+                chapters: ['貨幣功能與金融體系', '商業銀行與存款貨幣創造', '貨幣供給乘數', '利率行為與期限結構', 'IS-LM 與 AD-AS 政策分析', '央行體制與貨幣政策工具', '通膨、菲立浦曲線與金融監理']
             }
         ];
 
-        // --- 5. 最後 30 天大複習衝刺資料 ---
+        // --- 5. 最後 30 天大複習衝刺表 ---
         const SPRINT_WEEKS = [
-            {
-                id: 's-1',
-                week: '第 1 週（6/1 ～ 6/7）',
-                title: '全科快速掃盲',
-                tasks: [
-                    '只讀經濟學錯題本與核心圖形',
-                    '默寫統計學常用分配與檢定公式表',
-                    '整理貨銀央行政策與利率傳遞機制'
-                ]
-            },
-            {
-                id: 's-2',
-                week: '第 2 週（6/8 ～ 6/14）',
-                title: '歷屆刷題與弱點補強',
-                tasks: [
-                    '經濟學近 5 年普考／地特選擇題二刷',
-                    '《統計試題大補帖》高頻題型計時演練',
-                    '貨銀申論題練習列點寫大綱'
-                ]
-            },
-            {
-                id: 's-3',
-                week: '第 3 週（6/15 ～ 6/21）',
-                title: '全真限時模擬考',
-                tasks: [
-                    '依照正式考試時間寫完整年度歷屆試題',
-                    '練習國考計算機按鍵速度與準確度',
-                    '檢討模擬考失分原因並補齊盲點'
-                ]
-            },
-            {
-                id: 's-4',
-                week: '第 4 週（6/22 ～ 7/1）',
-                title: '黃金記憶與作息調整',
-                tasks: [
-                    '調整作息配合早上 9:00 考試精神狀態',
-                    '最終確認准考證、身分證、計算機與備用電池',
-                    '維持穩定心情，迎接 7/2～7/3 筆試'
-                ]
-            }
+            { title: '第 1 週：全科快速掃盲', items: ['經濟學《讀懂經濟學》圖形總巡禮', '統計學所有公式與查表整理成 2 張 A4', '貨銀《重點整理》核心名詞與模型默寫'] },
+            { title: '第 2 週：歷屆刷題與弱點補強', items: ['經濟學近 5 年選擇題錯題二刷', '統計學《試題大補帖》限時手寫算題', '貨銀《申論題完全制霸》經典題型練習'] },
+            { title: '第 3 週：全真限時模擬考', items: ['依普考作息進行 114 年全科模擬考', '檢討時間分配與計算機按鍵準確度', '補強近期央行與 Fed 利率時事'] },
+            { title: '第 4 週：錯題精熟與狀態調整', items: ['只看錯題本、公式表與必考圖形小冊', '調整作息配合早上 9:00 考試', '確認准考證、身分證、計算機與備用電池'] }
         ];
 
-        // --- 工具函式：安全讀寫 LocalStorage ---
-        function readJSON(key, fallback = {}) {
+        let state = { checked: {} };
+        let currentMonthFilter = 'all';
+
+        function loadState() {
             try {
-                return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
-            } catch (e) {
-                return fallback;
-            }
-        }
-        function writeJSON(key, data) {
-            try {
-                localStorage.setItem(key, JSON.stringify(data));
-            } catch (e) {
-                console.error('Storage error:', e);
-            }
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) state = JSON.parse(raw);
+            } catch (e) {}
+            if (!state.checked) state.checked = {};
         }
 
-        // --- 安全呼叫 Lucide 圖示 ---
-        function refreshIcons() {
-            if (window.lucide && typeof lucide.createIcons === 'function') {
-                lucide.createIcons();
-            }
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateAllProgress();
         }
 
-        // --- 分頁切換邏輯 ---
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-panel').forEach(panel => {
-                panel.classList.add('hidden');
-            });
-            const target = document.getElementById(`tab-${tabId}`);
-            if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                if (btn.dataset.tab === tabId) {
-                    btn.className = 'nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all bg-[#7B6B5C] text-white shadow-xs';
-                } else {
-                    btn.className = 'nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all text-[#594F45] hover:bg-[#E2D8CC]/60';
-                }
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            refreshIcons();
-        }
-
-        // --- 倒數計時器更新 ---
-        function updateCountdowns() {
-            const now = new Date();
-            now.setHours(0, 0, 0, 0);
-            const puExam = new Date(2027, 6, 2); // 2027/07/02
-            const localExam = new Date(2027, 11, 11); // 2027/12/11 (預估)
-            const diffDays = (target) => Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
-
-            const puEl = document.getElementById('countdown-pu');
-            const localEl = document.getElementById('countdown-local');
-            if (puEl) puEl.textContent = diffDays(puExam);
-            if (localEl) localEl.textContent = diffDays(localExam);
-        }
-
-        // --- 渲染 12/22~1/4 每日課表 ＆ 2027 階段時程 ---
-        function toggleImportedCheck(id) {
-            const checks = readJSON(CHECK_KEY);
-            checks[id] = !checks[id];
-            writeJSON(CHECK_KEY, checks);
-            renderImportedSchedules();
-        }
-
-        function renderImportedSchedules() {
-            const checks = readJSON(CHECK_KEY);
-            const dailyTbody = document.getElementById('imported-daily-tbody');
-            const phaseTbody = document.getElementById('imported-phase-tbody');
-
-            let dailyDone = 0;
-            if (dailyTbody) {
-                dailyTbody.innerHTML = IMPORTED_DAILY_SCHEDULE.map(item => {
-                    const done = !!checks[item.id];
-                    if (done) dailyDone++;
-                    const rowBg = done ? 'bg-[#F5F4F2]/70 opacity-65' : (item.isRest ? 'bg-[#FAF7F3]' : 'hover:bg-[#FAF8F5]');
-                    return `
-                        <tr class="transition-colors ${rowBg}">
-                            <td class="py-3 px-4 text-center">
-                                <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleImportedCheck('${item.id}')"
-                                    class="w-4 h-4 rounded accent-[#7B6B5C] cursor-pointer">
-                            </td>
-                            <td class="py-3 px-3 font-semibold text-[#7B6B5C] whitespace-nowrap">${item.date}</td>
-                            <td class="py-3 px-3 text-center">
-                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-medium ${item.isRest ? 'bg-[#E2D8CC] text-[#7B6B5C]' : 'bg-[#F5F4F2] text-[#594F45]'}">${item.weekday}</span>
-                            </td>
-                            <td class="py-3 px-4 ${done ? 'line-through' : ''}">${item.morning}</td>
-                            <td class="py-3 px-4 ${done ? 'line-through' : ''}">${item.afternoon}</td>
-                        </tr>
-                    `;
-                }).join('');
-            }
-
-            let phaseDone = 0;
-            if (phaseTbody) {
-                phaseTbody.innerHTML = IMPORTED_PHASE_SCHEDULE.map(item => {
-                    const done = !!checks[item.id];
-                    if (done) phaseDone++;
-                    const rowBg = done
-                        ? 'bg-[#F5F4F2]/70 opacity-65'
-                        : item.isExam
-                            ? 'bg-[#F3ECE6]'
-                            : item.highlight
-                                ? 'bg-[#FAF6EF]'
-                                : 'hover:bg-[#FAF8F5]';
-                    const stageColor = item.isExam
-                        ? 'text-[#8C4A3A] font-bold'
-                        : item.highlight
-                            ? 'text-[#7B6B5C] font-bold'
-                            : 'text-[#4A4036] font-semibold';
-                    return `
-                        <tr class="transition-colors ${rowBg}">
-                            <td class="py-3.5 px-4 text-center">
-                                <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleImportedCheck('${item.id}')"
-                                    class="w-4 h-4 rounded accent-[#7B6B5C] cursor-pointer">
-                            </td>
-                            <td class="py-3.5 px-4 font-semibold text-[#7B6B5C] whitespace-nowrap">${item.range}</td>
-                            <td class="py-3.5 px-4 whitespace-nowrap ${stageColor}">${item.stage}</td>
-                            <td class="py-3.5 px-4 leading-relaxed ${done ? 'line-through' : ''}">${item.task}</td>
-                        </tr>
-                    `;
-                }).join('');
-            }
-
-            // 更新 12/22~1/4 課表進度條與徽章
-            const dailyTotal = IMPORTED_DAILY_SCHEDULE.length;
-            const dailyBadge = document.getElementById('daily-schedule-progress');
-            if (dailyBadge) dailyBadge.textContent = `已完成 ${dailyDone} / ${dailyTotal} 天`;
-            const hdStat = document.getElementById('home-daily-stat');
-            const hdBar = document.getElementById('home-daily-bar');
-            if (hdStat) hdStat.textContent = `${dailyDone} / ${dailyTotal} 天`;
-            if (hdBar) hdBar.style.width = `${dailyTotal ? Math.round((dailyDone / dailyTotal) * 100) : 0}%`;
-
-            // 更新 2027 階段時程進度條與徽章
-            const phaseTotal = IMPORTED_PHASE_SCHEDULE.length;
-            const phaseBadge = document.getElementById('phase-schedule-progress');
-            if (phaseBadge) phaseBadge.textContent = `已完成 ${phaseDone} / ${phaseTotal} 階段`;
-            const hpStat = document.getElementById('home-phase-stat');
-            const hpBar = document.getElementById('home-phase-bar');
-            if (hpStat) hpStat.textContent = `${phaseDone} / ${phaseTotal} 階段`;
-            if (hpBar) hpBar.style.width = `${phaseTotal ? Math.round((phaseDone / phaseTotal) * 100) : 0}%`;
-        }
-
-        // --- 渲染 W1～W21 每日細部讀書計畫（日期版） ---
-        function generateWeeklyDateItems() {
-            const items = [];
-            const startMonday = new Date(2027, 0, 4); // W1 基準週一：2027/1/4
-            const weekdayNames = ['日', '一', '二', '三', '四', '五', '六'];
-            const subjectMeta = [
-                { key: 'econ', name: '經濟學', offsets: [0, 3], badge: 'bg-[#EFEBE6] text-[#7B6B5C]' },
-                { key: 'stat', name: '統計學', offsets: [1, 4], badge: 'bg-[#ECEEE9] text-[#5F6B5D]' },
-                { key: 'money', name: '貨銀', offsets: [2], badge: 'bg-[#F3ECE6] text-[#8C6D53]' },
-                { key: 'intl', name: '國經', offsets: [5], badge: 'bg-[#E9EDF0] text-[#5B6B7A]' }
-            ];
-
-            IMPORTED_WEEKLY_PLAN.forEach((w, wIdx) => {
-                const dayEntries = [];
-                subjectMeta.forEach(s => {
-                    s.offsets.forEach((offset, partIdx) => {
-                        const d = new Date(startMonday);
-                        d.setDate(startMonday.getDate() + wIdx * 7 + offset);
-                        // 略過 2027/1/4（已於 12/22~1/4 課表內）
-                        if (d.getFullYear() === 2027 && d.getMonth() === 0 && d.getDate() === 4) return;
-                        const mm = d.getMonth() + 1;
-                        const dd = d.getDate();
-                        const suffix = s.offsets.length > 1 ? (partIdx === 0 ? '（上）' : '（下）') : '';
-                        dayEntries.push({
-                            id: `${w.id}-${s.key}-${mm}-${dd}`,
-                            month: w.month,
-                            weekLabel: w.id,
-                            dateStr: `${mm}/${dd}`,
-                            sortTime: d.getTime(),
-                            weekday: weekdayNames[d.getDay()],
-                            subject: s.name,
-                            badgeClass: s.badge,
-                            content: `${w[s.key]}${suffix}`
-                        });
-                    });
-                });
-                dayEntries.sort((a, b) => a.sortTime - b.sortTime);
-                items.push(...dayEntries);
-            });
-            return items;
-        }
-
-        function filterWeeklyMonth(month) {
-            currentWeeklyMonth = month;
-            document.querySelectorAll('.week-filter-btn').forEach(btn => {
-                if (btn.dataset.month === month) {
-                    btn.className = 'week-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-[#7B6B5C] text-white transition-colors';
-                } else {
-                    btn.className = 'week-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white text-[#594F45] border border-[#E2D8CC] hover:bg-[#E2D8CC]/50 transition-colors';
-                }
-            });
-            renderWeeklyPlan();
-        }
-
-        function toggleWeeklyCheck(key) {
-            const checks = readJSON(WEEKLY_KEY);
-            checks[key] = !checks[key];
-            writeJSON(WEEKLY_KEY, checks);
-            renderWeeklyPlan();
-        }
-
-        function renderWeeklyPlan() {
-            const tbody = document.getElementById('imported-weekly-tbody');
-            const checks = readJSON(WEEKLY_KEY);
-            const allItems = generateWeeklyDateItems();
-
-            // 計算整體完成數
-            const totalItems = allItems.length;
-            const doneItems = allItems.filter(item => checks[item.id]).length;
-            const badge = document.getElementById('weekly-schedule-progress');
-            if (badge) badge.textContent = `已完成 ${doneItems} / ${totalItems} 項`;
-
-            const hwStat = document.getElementById('home-weekly-stat');
-            const hwBar = document.getElementById('home-weekly-bar');
-            if (hwStat) hwStat.textContent = `${doneItems} / ${totalItems} 項`;
-            if (hwBar) hwBar.style.width = `${totalItems ? Math.round((doneItems / totalItems) * 100) : 0}%`;
-
-            if (!tbody) return;
-
-            const filtered = currentWeeklyMonth === 'all'
-                ? allItems
-                : allItems.filter(item => item.month === currentWeeklyMonth);
-
-            tbody.innerHTML = filtered.map(item => {
-                const done = !!checks[item.id];
-                const rowBg = done ? 'bg-[#F5F4F2]/70 opacity-60' : 'hover:bg-[#FAF8F5]';
-                return `
-                    <tr class="transition-colors ${rowBg}">
-                        <td class="py-3 px-4 text-center">
-                            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleWeeklyCheck('${item.id}')"
-                                class="w-4 h-4 rounded accent-[#7B6B5C] cursor-pointer">
-                        </td>
-                        <td class="py-3 px-3 font-semibold text-[#7B6B5C] whitespace-nowrap">
-                            ${item.dateStr}
-                            <span class="text-[10px] font-normal text-[#9A8F77] ml-1">${item.weekLabel}</span>
-                        </td>
-                        <td class="py-3 px-3 text-center">
-                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-medium bg-[#F5F4F2] text-[#594F45]">${item.weekday}</span>
-                        </td>
-                        <td class="py-3 px-3 whitespace-nowrap">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${item.badgeClass}">${item.subject}</span>
-                        </td>
-                        <td class="py-3 px-4 leading-relaxed ${done ? 'line-through' : ''}">${item.content}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // --- 渲染考科進度 ---
-        function toggleSubjectCheck(key) {
-            const checks = readJSON(SUBJECT_KEY);
-            checks[key] = !checks[key];
-            writeJSON(SUBJECT_KEY, checks);
+        function toggleCheck(key) {
+            state.checked[key] = !state.checked[key];
+            saveState();
+            renderDaily();
+            renderWeekly();
+            renderPhases();
             renderSubjects();
-        }
-
-        function renderSubjects() {
-            const container = document.getElementById('subjects-container');
-            if (!container) return;
-            const checks = readJSON(SUBJECT_KEY);
-            let totalChapters = 0;
-            let doneChapters = 0;
-
-            container.innerHTML = SUBJECTS_DATA.map(subj => {
-                let sDone = 0;
-                const chHtml = subj.chapters.map((ch, idx) => {
-                    const key = `${subj.id}-${idx}`;
-                    const done = !!checks[key];
-                    if (done) sDone++;
-                    totalChapters++;
-                    if (done) doneChapters++;
-                    return `
-                        <label class="flex items-center gap-3 p-3 rounded-2xl border border-[#EDE6DD] ${done ? 'bg-[#F5F4F2]/70 opacity-70' : 'bg-[#FAF8F5] hover:bg-[#F5F4F2]'} cursor-pointer transition-colors">
-                            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleSubjectCheck('${key}')"
-                                class="w-4 h-4 rounded accent-[#7B6B5C] shrink-0">
-                            <span class="text-xs sm:text-sm text-[#4A4036] ${done ? 'line-through' : ''}">${ch}</span>
-                        </label>
-                    `;
-                }).join('');
-
-                const pct = Math.round((sDone / subj.chapters.length) * 100);
-                return `
-                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#E2D8CC] shadow-xs space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div>
-                                <h3 class="text-base font-bold text-[#4A4036]">${subj.name}</h3>
-                                <p class="text-xs text-[#8A7E71] mt-0.5">用書：${subj.books}</p>
-                            </div>
-                            <span class="text-xs font-semibold text-[#7B6B5C] bg-[#F5F4F2] px-3 py-1 rounded-full self-start sm:self-auto">
-                                ${sDone} / ${subj.chapters.length} 章 (${pct}%)
-                            </span>
-                        </div>
-                        <div class="w-full h-2 bg-[#EDE6DD] rounded-full overflow-hidden">
-                            <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background-color: ${subj.accent}"></div>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                            ${chHtml}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const pctTotal = totalChapters ? Math.round((doneChapters / totalChapters) * 100) : 0;
-            const hsStat = document.getElementById('home-subject-stat');
-            const hsBar = document.getElementById('home-subject-bar');
-            if (hsStat) hsStat.textContent = `${pctTotal}%`;
-            if (hsBar) hsBar.style.width = `${pctTotal}%`;
-        }
-
-        // --- 渲染最後 30 天大複習衝刺表 ---
-        function toggleSprintCheck(key) {
-            const checks = readJSON(SPRINT_KEY);
-            checks[key] = !checks[key];
-            writeJSON(SPRINT_KEY, checks);
             renderSprint();
         }
 
-        function renderSprint() {
-            const container = document.getElementById('sprint-container');
-            if (!container) return;
-            const checks = readJSON(SPRINT_KEY);
-            let doneWeeks = 0;
+        // --- 倒數計時 ---
+        function updateCountdowns() {
+            const now = new Date();
+            const pu = new Date(2027, 6, 2);
+            const di = new Date(2027, 11, 11);
+            const diffDays = (target) => Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+            document.getElementById('countdown-pu').textContent = `${diffDays(pu)} 天`;
+            document.getElementById('countdown-di').textContent = `${diffDays(di)} 天`;
+        }
 
-            container.innerHTML = SPRINT_WEEKS.map(week => {
-                let wDone = 0;
-                const taskHtml = week.tasks.map((t, idx) => {
-                    const key = `${week.id}-${idx}`;
-                    const done = !!checks[key];
-                    if (done) wDone++;
-                    return `
-                        <label class="flex items-start gap-2.5 text-xs sm:text-sm text-[#4A4036] cursor-pointer">
-                            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleSprintCheck('${key}')"
-                                class="w-4 h-4 mt-0.5 rounded accent-[#7B6B5C] shrink-0">
-                            <span class="${done ? 'line-through opacity-60' : ''}">${t}</span>
-                        </label>
-                    `;
-                }).join('');
+        // --- 分頁切換 ---
+        function switchTab(tab) {
+            ['home', 'daily', 'weekly', 'phases', 'subjects', 'sprint'].forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (el) el.classList.toggle('hidden', t !== tab);
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tab;
+                btn.classList.toggle('tab-active', active);
+                btn.classList.toggle('tab-inactive', !active);
+            });
+        }
 
-                const isWeekComplete = wDone === week.tasks.length;
-                if (isWeekComplete) doneWeeks++;
-
+        // --- 渲染：12/27 ~ 1/4 每日課表 ---
+        function renderDaily() {
+            const tbody = document.getElementById('daily-schedule-tbody');
+            let done = 0;
+            tbody.innerHTML = IMPORTED_DAILY_SCHEDULE.map(item => {
+                const isDone = !!state.checked[item.id];
+                if (isDone) done++;
                 return `
-                    <div class="rounded-2xl p-5 border ${isWeekComplete ? 'bg-[#F5F4F2]/80 border-[#CEC4B7]' : 'bg-[#FAF8F5] border-[#EDE6DD]'} space-y-3 transition-colors">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <p class="text-[11px] font-semibold text-[#9A8F77]">${week.week}</p>
-                                <h3 class="text-sm font-bold text-[#4A4036]">${week.title}</h3>
-                            </div>
-                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${isWeekComplete ? 'bg-[#7B6B5C] text-white' : 'bg-[#E2D8CC] text-[#594F45]'}">
-                                ${wDone} / ${week.tasks.length}
-                            </span>
+                    <tr class="${item.isRest ? 'bg-[#FAF8F5]' : 'hover:bg-[#FAF8F5]/70'} transition">
+                        <td class="py-3.5 px-4 text-center">
+                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${item.id}')"
+                                class="latte-checkbox w-4 h-4 rounded border-[#BFB3A2] accent-[#7B6B5C] cursor-pointer">
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-[#5C4E42] whitespace-nowrap">${item.date}（${item.weekday}）</td>
+                        <td class="py-3.5 px-4 ${isDone ? 'line-through text-[#A89B8C]' : 'text-[#4A4036]'}">${item.morning}</td>
+                        <td class="py-3.5 px-4 ${isDone ? 'line-through text-[#A89B8C]' : 'text-[#4A4036]'}">${item.afternoon}</td>
+                    </tr>
+                `;
+            }).join('');
+            document.getElementById('daily-progress-text').textContent = `已完成 ${done} / ${IMPORTED_DAILY_SCHEDULE.length} 天`;
+        }
+
+        // --- 渲染：W1 ~ W21 日期版 ---
+        function filterWeeklyMonth(m) {
+            currentMonthFilter = m;
+            document.querySelectorAll('.month-btn').forEach(btn => {
+                const active = btn.dataset.month === m;
+                btn.classList.toggle('tab-active', active);
+                btn.classList.toggle('tab-inactive', !active);
+            });
+            renderWeekly();
+        }
+
+        function renderWeekly() {
+            const container = document.getElementById('weekly-date-list');
+            const filtered = currentMonthFilter === 'all' ? WEEKLY_DATE_ITEMS : WEEKLY_DATE_ITEMS.filter(i => i.month === currentMonthFilter);
+            const doneTotal = WEEKLY_DATE_ITEMS.filter(i => state.checked[i.id]).length;
+            document.getElementById('weekly-progress-text').textContent = `已完成 ${doneTotal} / ${WEEKLY_DATE_ITEMS.length} 項`;
+
+            container.innerHTML = filtered.map(item => {
+                const isDone = !!state.checked[item.id];
+                return `
+                    <label class="flex items-start sm:items-center gap-3 p-4 rounded-2xl bg-white border border-[#E2D8CC] hover:border-[#9A8F77] transition cursor-pointer shadow-xs">
+                        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${item.id}')"
+                            class="latte-checkbox mt-0.5 sm:mt-0 w-4 h-4 rounded accent-[#7B6B5C] shrink-0">
+                        <div class="flex flex-wrap items-center gap-2 shrink-0 min-w-[130px]">
+                            <span class="text-sm font-bold text-[#5C4E42]">${item.date} (${item.day})</span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${item.color}">${item.subject}</span>
                         </div>
-                        <div class="space-y-2 pt-1">
-                            ${taskHtml}
+                        <span class="text-sm flex-1 ${isDone ? 'line-through text-[#A89B8C]' : 'text-[#4A4036]'}">${item.content}</span>
+                        <span class="text-[11px] font-semibold text-[#9E9082] hidden sm:inline">${item.week}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        // --- 渲染：2027 階段時程 ---
+        function renderPhases() {
+            const tbody = document.getElementById('phase-schedule-tbody');
+            let done = 0;
+            tbody.innerHTML = PHASE_SCHEDULE.map(item => {
+                const isDone = !!state.checked[item.id];
+                if (isDone) done++;
+                return `
+                    <tr class="${item.highlight ? 'bg-[#7B6B5C]/10' : 'hover:bg-[#FAF8F5]/70'} transition">
+                        <td class="py-3.5 px-4 text-center">
+                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${item.id}')"
+                                class="latte-checkbox w-4 h-4 rounded accent-[#7B6B5C] cursor-pointer">
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-[#5C4E42] whitespace-nowrap">${item.range}</td>
+                        <td class="py-3.5 px-4 font-bold ${item.highlight ? 'text-[#7B6B5C]' : 'text-[#6B5D50]'}">${item.stage}</td>
+                        <td class="py-3.5 px-4 ${isDone ? 'line-through text-[#A89B8C]' : 'text-[#4A4036]'}">${item.task}</td>
+                    </tr>
+                `;
+            }).join('');
+            document.getElementById('phase-progress-text').textContent = `已完成 ${done} / ${PHASE_SCHEDULE.length} 階段`;
+        }
+
+        // --- 渲染：考科與專屬書單 ---
+        function renderSubjects() {
+            const container = document.getElementById('subjects-container');
+            container.innerHTML = SUBJECTS.map(sub => {
+                const doneCount = sub.chapters.filter((_, idx) => state.checked[`sub-${sub.id}-${idx}`]).length;
+                const pct = Math.round((doneCount / sub.chapters.length) * 100);
+                return `
+                    <div class="bg-white rounded-3xl border border-[#E2D8CC] p-6 shadow-sm space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-[#4A4036]">${sub.name}</h3>
+                                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                                    ${sub.books.map(b => `<span class="text-xs bg-[#F5F4F2] border border-[#E2D8CC] text-[#6B5D50] px-2.5 py-0.5 rounded-full">📚 ${b}</span>`).join('')}
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-[#7B6B5C]">${doneCount} / ${sub.chapters.length}（${pct}%）</span>
+                        </div>
+                        <div class="w-full h-2 bg-[#ECE4DA] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#7B6B5C] transition-all duration-300" style="width:${pct}%"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            ${sub.chapters.map((ch, idx) => {
+                                const k = `sub-${sub.id}-${idx}`;
+                                const isDone = !!state.checked[k];
+                                return `
+                                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF8F5] border border-[#E8DFD4] cursor-pointer hover:border-[#9A8F77] transition">
+                                        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${k}')" class="latte-checkbox w-4 h-4 rounded accent-[#7B6B5C]">
+                                        <span class="text-sm ${isDone ? 'line-through text-[#A89B8C]' : 'text-[#4A4036]'}">${ch}</span>
+                                    </label>
+                                `;
+                            }).join('')}
                         </div>
                     </div>
                 `;
             }).join('');
-
-            const badge = document.getElementById('sprint-progress-badge');
-            if (badge) badge.textContent = `已完成 ${doneWeeks} / ${SPRINT_WEEKS.length} 週`;
         }
 
-        // --- 登入與登出控制邏輯 ---
-        function handleLogin(event) {
-            event.preventDefault();
-            const username = document.getElementById('login-username').value.trim();
-            const password = document.getElementById('login-password').value;
-            const errorEl = document.getElementById('login-error');
+        // --- 渲染：最後 30 天大複習 ---
+        function renderSprint() {
+            const container = document.getElementById('sprint-container');
+            let total = 0, done = 0;
+            container.innerHTML = SPRINT_WEEKS.map((w, wi) => {
+                return `
+                    <div class="bg-white rounded-3xl border border-[#E2D8CC] p-6 shadow-sm space-y-3">
+                        <h3 class="text-base font-bold text-[#5C4E42]">${w.title}</h3>
+                        <div class="space-y-2">
+                            ${w.items.map((it, ii) => {
+                                const k = `sp-${wi}-${ii}`;
+                                total++;
+                                const isDone = !!state.checked[k];
+                                if (isDone) done++;
+                                return `
+                                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF8F5] border border-[#E8DFD4] cursor-pointer">
+                                        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${k}')" class="latte-checkbox mt-0.5 w-4 h-4 rounded accent-[#7B6B5C]">
+                                        <span class="text-sm ${isDone ? 'line-through text-[#A89B8C]' : 'text-[#4A4036]'}">${it}</span>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('sprint-progress-text').textContent = `已完成 ${done} / ${total} 項`;
+        }
 
-            if (username === 'Hattie' && password === '0420') {
+        function updateAllProgress() {
+            const dDone = IMPORTED_DAILY_SCHEDULE.filter(i => state.checked[i.id]).length;
+            const dPct = Math.round((dDone / IMPORTED_DAILY_SCHEDULE.length) * 100);
+            document.getElementById('home-daily-badge').textContent = `${dDone}/${IMPORTED_DAILY_SCHEDULE.length}`;
+            document.getElementById('home-daily-bar').style.width = `${dPct}%`;
+
+            const wDone = WEEKLY_DATE_ITEMS.filter(i => state.checked[i.id]).length;
+            const wPct = Math.round((wDone / WEEKLY_DATE_ITEMS.length) * 100);
+            document.getElementById('home-weekly-badge').textContent = `${wPct}%`;
+            document.getElementById('home-weekly-bar').style.width = `${wPct}%`;
+
+            let sTotal = 0, sDone = 0;
+            SUBJECTS.forEach(s => s.chapters.forEach((_, idx) => { sTotal++; if (state.checked[`sub-${s.id}-${idx}`]) sDone++; }));
+            const sPct = Math.round((sDone / sTotal) * 100);
+            document.getElementById('home-subjects-badge').textContent = `${sPct}%`;
+            document.getElementById('home-subjects-bar').style.width = `${sPct}%`;
+
+            let spTotal = 0, spDone = 0;
+            SPRINT_WEEKS.forEach((w, wi) => w.items.forEach((_, ii) => { spTotal++; if (state.checked[`sp-${wi}-${ii}`]) spDone++; }));
+            const spPct = Math.round((spDone / spTotal) * 100);
+            document.getElementById('home-sprint-badge').textContent = `${spPct}%`;
+            document.getElementById('home-sprint-bar').style.width = `${spPct}%`;
+        }
+
+        // --- 登入／登出 ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const pw = document.getElementById('login-password').value;
+            const err = document.getElementById('login-error');
+            if (pw === '0420') {
+                err.classList.add('hidden');
                 localStorage.setItem(AUTH_KEY, 'true');
-                errorEl.classList.add('hidden');
-                const screen = document.getElementById('logged-out-screen');
-                screen.classList.add('hidden');
-                screen.classList.remove('flex');
-                document.getElementById('login-password').value = '';
-                refreshIcons();
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('app-screen').classList.remove('hidden');
             } else {
-                errorEl.classList.remove('hidden');
+                err.classList.remove('hidden');
             }
         }
-
-        function openLogoutModal() {
-            const modal = document.getElementById('logout-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            refreshIcons();
-        }
-
-        function closeLogoutModal() {
-            const modal = document.getElementById('logout-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
+        function openLogoutModal() { document.getElementById('logout-modal').classList.remove('hidden'); }
+        function closeLogoutModal() { document.getElementById('logout-modal').classList.add('hidden'); }
         function confirmLogout() {
             localStorage.removeItem(AUTH_KEY);
-            closeLogoutModal();
-            const screen = document.getElementById('logged-out-screen');
-            screen.classList.remove('hidden');
-            screen.classList.add('flex');
+            document.getElementById('logout-modal').classList.add('hidden');
+            document.getElementById('app-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
             document.getElementById('login-password').value = '';
-            document.getElementById('login-error').classList.add('hidden');
-            refreshIcons();
         }
 
-        // --- 簡易計算機控制邏輯（含機械式按鍵音效） ---
-        let calcExpression = '';
-        let calcJustEvaluated = false;
-        let calcSoundEnabled = localStorage.getItem('hattie_calc_sound_v1') !== 'false';
-        let calcAudioCtx = null;
+        // --- 機械式按鍵音效計算機 ---
+        let calcExpr = '0';
+        let calcSoundEnabled = true;
+        let audioCtx = null;
 
-        function getCalcAudioCtx() {
-            if (!calcAudioCtx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (AudioCtx) calcAudioCtx = new AudioCtx();
-            }
-            if (calcAudioCtx && calcAudioCtx.state === 'suspended') {
-                calcAudioCtx.resume();
-            }
-            return calcAudioCtx;
-        }
-
-        // 使用 Web Audio API 即時合成機械式按鍵喀噠聲
-        function playMechanicalClick(type = 'key') {
+        function playMechClick(type = 'num') {
             if (!calcSoundEnabled) return;
             try {
-                const ctx = getCalcAudioCtx();
-                if (!ctx) return;
-                const now = ctx.currentTime;
-
-                // 1. 瞬態噪聲（模擬機械軸觸發的喀噠脆響）
-                const noiseDuration = type === 'clear' ? 0.04 : 0.025;
-                const bufferSize = Math.floor(ctx.sampleRate * noiseDuration);
-                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                const data = noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
-                }
-                const noise = ctx.createBufferSource();
-                noise.buffer = noiseBuffer;
-
-                const filter = ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.value = type === 'op' ? 1800 : type === 'equal' ? 2400 : type === 'clear' ? 1200 : 2800;
-                filter.Q.value = 2.2;
-
-                const noiseGain = ctx.createGain();
-                noiseGain.gain.setValueAtTime(0.32, now);
-                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + noiseDuration);
-
-                noise.connect(filter);
-                filter.connect(noiseGain);
-                noiseGain.connect(ctx.destination);
-                noise.start(now);
-
-                // 2. 低頻共鳴（模擬鍵帽觸底的紮實手感）
-                const osc = ctx.createOscillator();
-                osc.type = 'triangle';
-                const startFreq = type === 'op' ? 210 : type === 'equal' ? 320 : type === 'clear' ? 150 : 260;
-                osc.frequency.setValueAtTime(startFreq, now);
-                osc.frequency.exponentialRampToValueAtTime(65, now + 0.045);
-
-                const oscGain = ctx.createGain();
-                oscGain.gain.setValueAtTime(0.18, now);
-                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-
-                osc.connect(oscGain);
-                oscGain.connect(ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.05);
-
-                // 等於鍵附加清脆確認聲
-                if (type === 'equal') {
-                    const confirmOsc = ctx.createOscillator();
-                    confirmOsc.type = 'sine';
-                    confirmOsc.frequency.setValueAtTime(520, now + 0.02);
-                    confirmOsc.frequency.exponentialRampToValueAtTime(380, now + 0.07);
-                    const confirmGain = ctx.createGain();
-                    confirmGain.gain.setValueAtTime(0.08, now + 0.02);
-                    confirmGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-                    confirmOsc.connect(confirmGain);
-                    confirmGain.connect(ctx.destination);
-                    confirmOsc.start(now + 0.02);
-                    confirmOsc.stop(now + 0.075);
-                }
-            } catch (e) {
-                // 忽略瀏覽器音訊權限限制錯誤
-            }
-        }
-
-        function updateCalcSoundIcon() {
-            const btn = document.getElementById('calc-sound-toggle');
-            if (!btn) return;
-            btn.innerHTML = calcSoundEnabled
-                ? '<i data-lucide="volume-2" class="w-4 h-4"></i>'
-                : '<i data-lucide="volume-x" class="w-4 h-4"></i>';
-            btn.className = calcSoundEnabled
-                ? 'w-8 h-8 rounded-xl text-[#7B6B5C] bg-[#F5F4F2] hover:bg-[#E2D8CC] flex items-center justify-center transition-colors'
-                : 'w-8 h-8 rounded-xl text-[#9A8F77] bg-white hover:bg-[#F5F4F2] border border-[#E2D8CC] flex items-center justify-center transition-colors';
-            refreshIcons();
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type === 'eq' ? 'triangle' : 'square';
+                const freq = type === 'num' ? 950 : type === 'op' ? 680 : type === 'clear' ? 520 : 1200;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.035);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.045);
+            } catch (e) {}
         }
 
         function toggleCalcSound() {
             calcSoundEnabled = !calcSoundEnabled;
-            localStorage.setItem('hattie_calc_sound_v1', calcSoundEnabled ? 'true' : 'false');
-            updateCalcSoundIcon();
-            if (calcSoundEnabled) playMechanicalClick('key');
+            document.getElementById('calc-sound-icon').textContent = calcSoundEnabled ? '🔊' : '🔇';
         }
 
-        function openCalculator() {
-            const modal = document.getElementById('calculator-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            updateCalcSoundIcon();
-            refreshIcons();
-            // 自動聚焦以支援筆電鍵盤直接輸入
-            setTimeout(() => focusCalcKeyboard(), 50);
+        function toggleCalculator() {
+            const modal = document.getElementById('calc-modal');
+            modal.classList.toggle('hidden');
         }
 
-        function closeCalculator() {
-            const modal = document.getElementById('calculator-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            const inputEl = document.getElementById('calc-keyboard-input');
-            if (inputEl) inputEl.blur();
+        function focusMobileCalcInput() {
+            document.getElementById('calc-mobile-input').focus();
         }
 
-        function focusCalcKeyboard() {
-            const inputEl = document.getElementById('calc-keyboard-input');
-            if (inputEl) {
-                inputEl.value = '';
-                inputEl.focus();
-            }
-        }
-
-        // 監聽筆電與外接鍵盤按鍵事件（僅在計算機視窗開啟時觸發）
-        document.addEventListener('keydown', function (event) {
-            const modal = document.getElementById('calculator-modal');
-            if (!modal || modal.classList.contains('hidden')) return;
-
-            const key = event.key;
-            if (/^[0-9.]$/.test(key) || ['+', '-', '*', '/'].includes(key)) {
-                event.preventDefault();
-                calcInput(key);
-            } else if (key === 'Enter' || key === '=') {
-                event.preventDefault();
-                calcEvaluate();
-            } else if (key === 'Backspace') {
-                event.preventDefault();
-                calcBackspace();
-            } else if (key === 'Delete' || key.toLowerCase() === 'c') {
-                event.preventDefault();
-                calcClear();
-            } else if (key === '%') {
-                event.preventDefault();
-                calcPercent();
-            } else if (key === 'Escape') {
-                event.preventDefault();
-                closeCalculator();
-            }
-        });
-
-        // 支援手機軟鍵盤透過 input 事件直接輸入數字或小數點
-        document.addEventListener('input', function (event) {
-            if (!event.target || event.target.id !== 'calc-keyboard-input') return;
-            const val = event.target.value;
-            event.target.value = '';
-            if (!val) return;
-            for (const ch of val) {
-                if (/^[0-9.]$/.test(ch) || ['+', '-', '*', '/'].includes(ch)) {
-                    calcInput(ch);
-                } else if (ch === '%') {
-                    calcPercent();
-                } else if (ch === '=') {
-                    calcEvaluate();
-                }
-            }
-        });
-
-        function updateCalcDisplay(val) {
-            const display = document.getElementById('calc-display');
-            if (!display) return;
-            display.textContent = (val || '0').replace(/\*/g, '×').replace(/\//g, '÷');
+        function updateCalcDisplay() {
+            document.getElementById('calc-display').textContent = calcExpr || '0';
         }
 
         function calcInput(val) {
-            const isOp = ['+', '-', '*', '/'].includes(val);
-            playMechanicalClick(isOp ? 'op' : 'key');
-
-            if (calcJustEvaluated && !isOp) {
-                calcExpression = '';
-                document.getElementById('calc-history').textContent = '';
+            playMechClick(['+', '-', '*', '/', '%', 'sqrt'].includes(val) ? 'op' : 'num');
+            if (val === 'sqrt') {
+                try {
+                    const num = Function(`"use strict"; return (${calcExpr})`)();
+                    document.getElementById('calc-history').textContent = `√(${calcExpr})`;
+                    calcExpr = num >= 0 ? String(Number(Math.sqrt(num).toFixed(8))) : 'Error';
+                } catch { calcExpr = 'Error'; }
+                updateCalcDisplay();
+                return;
             }
-            calcJustEvaluated = false;
-
-            if (val === '.') {
-                const parts = calcExpression.split(/[+\-*/]/);
-                if (parts[parts.length - 1].includes('.')) return;
-                if (parts[parts.length - 1] === '') calcExpression += '0';
+            if (val === '%') {
+                try {
+                    const num = Function(`"use strict"; return (${calcExpr})`)();
+                    calcExpr = String(Number((num / 100).toFixed(8)));
+                } catch { calcExpr = 'Error'; }
+                updateCalcDisplay();
+                return;
             }
-
-            if (isOp) {
-                if (!calcExpression && val !== '-') return;
-                if (/[+\-*/]$/.test(calcExpression)) {
-                    calcExpression = calcExpression.slice(0, -1);
-                }
-            }
-
-            calcExpression += val;
-            updateCalcDisplay(calcExpression);
+            if (calcExpr === '0' && !isNaN(val)) calcExpr = val;
+            else if (calcExpr === 'Error') calcExpr = val;
+            else calcExpr += val;
+            updateCalcDisplay();
         }
 
         function calcClear() {
-            playMechanicalClick('clear');
-            calcExpression = '';
-            calcJustEvaluated = false;
+            playMechClick('clear');
+            calcExpr = '0';
             document.getElementById('calc-history').textContent = '';
-            updateCalcDisplay('0');
+            updateCalcDisplay();
         }
 
         function calcBackspace() {
-            playMechanicalClick('key');
-            if (calcJustEvaluated) {
-                calcClear();
-                return;
-            }
-            calcExpression = calcExpression.slice(0, -1);
-            updateCalcDisplay(calcExpression || '0');
+            playMechClick('op');
+            calcExpr = calcExpr.length > 1 ? calcExpr.slice(0, -1) : '0';
+            updateCalcDisplay();
         }
 
         function calcEvaluate() {
-            playMechanicalClick('equal');
-            if (!calcExpression) return;
+            playMechClick('eq');
             try {
-                const sanitized = calcExpression.replace(/[^0-9+\-*/.()]/g, '');
-                const result = Function(`"use strict"; return (${sanitized})`)();
-                if (!Number.isFinite(result)) {
-                    updateCalcDisplay('錯誤');
-                    calcExpression = '';
-                    return;
-                }
-                const rounded = Math.round(result * 1e10) / 1e10;
-                document.getElementById('calc-history').textContent =
-                    calcExpression.replace(/\*/g, '×').replace(/\//g, '÷') + ' =';
-                calcExpression = String(rounded);
-                calcJustEvaluated = true;
-                updateCalcDisplay(calcExpression);
-            } catch (e) {
-                updateCalcDisplay('錯誤');
-                calcExpression = '';
+                const res = Function(`"use strict"; return (${calcExpr})`)();
+                document.getElementById('calc-history').textContent = `${calcExpr} =`;
+                calcExpr = isFinite(res) ? String(Number(res.toFixed(8))) : 'Error';
+            } catch {
+                calcExpr = 'Error';
             }
+            updateCalcDisplay();
         }
 
-        function calcSqrt() {
-            playMechanicalClick('op');
-            if (!calcExpression) return;
-            try {
-                const val = Function(`"use strict"; return (${calcExpression.replace(/[^0-9+\-*/.()]/g, '')})`)();
-                if (val < 0 || !Number.isFinite(val)) {
-                    updateCalcDisplay('錯誤');
-                    calcExpression = '';
-                    return;
-                }
-                const rounded = Math.round(Math.sqrt(val) * 1e10) / 1e10;
-                document.getElementById('calc-history').textContent = `√(${val}) =`;
-                calcExpression = String(rounded);
-                calcJustEvaluated = true;
-                updateCalcDisplay(calcExpression);
-            } catch (e) {
-                updateCalcDisplay('錯誤');
-                calcExpression = '';
+        // 鍵盤直接輸入支援（筆電 / 手機）
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('calc-modal');
+            if (modal.classList.contains('hidden')) return;
+            if (/^[0-9+\-*/.%]$/.test(e.key)) {
+                e.preventDefault();
+                calcInput(e.key);
+            } else if (e.key === 'Enter' || e.key === '=') {
+                e.preventDefault();
+                calcEvaluate();
+            } else if (e.key === 'Backspace') {
+                e.preventDefault();
+                calcBackspace();
+            } else if (e.key === 'Escape') {
+                toggleCalculator();
+            } else if (e.key.toLowerCase() === 'c') {
+                calcClear();
             }
-        }
+        });
 
-        function calcPercent() {
-            playMechanicalClick('op');
-            if (!calcExpression) return;
-            try {
-                const val = Function(`"use strict"; return (${calcExpression.replace(/[^0-9+\-*/.()]/g, '')})`)();
-                if (!Number.isFinite(val)) return;
-                const rounded = Math.round((val / 100) * 1e10) / 1e10;
-                document.getElementById('calc-history').textContent = `${val}% =`;
-                calcExpression = String(rounded);
-                calcJustEvaluated = true;
-                updateCalcDisplay(calcExpression);
-            } catch (e) {
-                updateCalcDisplay('錯誤');
-                calcExpression = '';
-            }
-        }
-
-        // --- 初始化啟動 ---
+        // 初始化
         window.onload = function () {
-            const now = new Date();
-            const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
-            const homeTodayLabel = document.getElementById('home-today-label');
-            if (homeTodayLabel) {
-                homeTodayLabel.textContent = `${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日（星期${weekdays[now.getDay()]}）`;
-            }
-
+            loadState();
             updateCountdowns();
-            renderImportedSchedules();
-            renderWeeklyPlan();
+            renderDaily();
+            renderWeekly();
+            renderPhases();
             renderSubjects();
             renderSprint();
-            switchTab('home');
+            updateAllProgress();
 
-            // 檢查登入狀態
-            const screen = document.getElementById('logged-out-screen');
             if (localStorage.getItem(AUTH_KEY) === 'true') {
-                screen.classList.add('hidden');
-                screen.classList.remove('flex');
-            } else {
-                screen.classList.remove('hidden');
-                screen.classList.add('flex');
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('app-screen').classList.remove('hidden');
             }
-
-            refreshIcons();
         };
     </script>
 </body>
 </html>
+```
